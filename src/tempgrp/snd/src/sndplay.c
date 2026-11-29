@@ -6,7 +6,14 @@
 
 #include "include_asm.h"
 
-extern PlaySndSlot inv_SND_playSlots[64];
+/* The PAL build has 48 play slots, the USA one 64. */
+#ifdef VERSION_PAL
+#define SND_PLAY_SLOT_COUNT 48
+#else
+#define SND_PLAY_SLOT_COUNT 64
+#endif
+
+extern PlaySndSlot inv_SND_playSlots[SND_PLAY_SLOT_COUNT];
 
 void desassocie_snd(void* slot);
 extern s32 g_lCurrentGlobalPauseInstance;
@@ -34,14 +41,14 @@ s32 pre_associe_snd(void)
     s32 index;
 
     index = 0;
-    while (index < 64) {
+    while (index < SND_PLAY_SLOT_COUNT) {
         busy = inv_SND_playSlots[index].state.bits.bit0;
         if (busy != 0) {
             break;
         }
         index = index + 1;
     }
-    if (index == 64) {
+    if (index == SND_PLAY_SLOT_COUNT) {
         SND_fn_vDisplayErrorEx(0x14, "", 3);
         return -1;
     }
@@ -87,7 +94,7 @@ s32 associe_snd(PlaySnd* slot, s32 soundHandle, SndBinResource* resource, s32 a3
     s32 remaining;
     PlaySnd* entry = inv_SND_playSlots;
 
-    for (remaining = 63; remaining >= 0; remaining--, entry++) {
+    for (remaining = SND_PLAY_SLOT_COUNT - 1; remaining >= 0; remaining--, entry++) {
         s32 bit0 = entry->state.bits.bit0;
         if (bit0) {
             continue;
@@ -157,7 +164,7 @@ void SND_fn_vStopBeforeUnLoadResSnd(SndBinResource* resource)
 {
     s32 i;
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SND_PLAY_SLOT_COUNT; i++) {
         if (!inv_SND_playSlots[i].state.bits.bit0 && inv_SND_playSlots[i].resource == resource &&
             inv_SND_playSlots[i].inUse != 0) {
             if (inv_SND_playSlots[i].state.bits.bit2)
@@ -184,7 +191,7 @@ void SND_fn_vUnLoadResSnd(SndBinResource* resource)
 void inv_SND_fn_vInitPlaySlots(void)
 {
     PlaySndSlot* cursor = inv_SND_playSlots;
-    PlaySndSlot* end = cursor + 64;
+    PlaySndSlot* end = cursor + SND_PLAY_SLOT_COUNT;
     do {
         cursor->state.flags |= 1;
         cursor++;
@@ -339,7 +346,7 @@ void inv_SND_fn_vStopAllOwnedSnd(void)
     s32 remaining;
     PlaySndSlot* slot;
 
-    remaining = 0x3F;
+    remaining = SND_PLAY_SLOT_COUNT - 1;
     slot = inv_SND_playSlots;
     do {
         s32 first;
@@ -357,12 +364,28 @@ void inv_SND_fn_vStopAllOwnedSnd(void)
     } while (remaining >= 0);
 }
 
+#ifdef VERSION_JPN
+void inv_SND_fn_vStopAllSnd(void)
+{
+    s32 remaining;
+    PlaySndSlot* slot;
+
+    remaining = SND_PLAY_SLOT_COUNT - 1;
+    slot = inv_SND_playSlots;
+    do {
+        remaining = remaining - 1;
+        SND_fn_vStopSnd(slot);
+        slot = slot + 1;
+    } while (remaining >= 0);
+}
+#endif
+
 void inv_SND_fn_vFreeFinishedSlots(void)
 {
     s32 remaining;
     PlaySndSlot* slot;
 
-    remaining = 0x3F;
+    remaining = SND_PLAY_SLOT_COUNT - 1;
     slot = inv_SND_playSlots;
     do {
         s32 bit0;
@@ -457,8 +480,8 @@ void SND_fn_vPauseAllSnd(void)
     PlaySndSlot* slot;
 
     stamp = g_lCurrentGlobalPauseInstance;
-    slot = (*(PlaySndSlot(*)[64]) & inv_SND_playSlots);
-    remaining = 0x3F;
+    slot = (*(PlaySndSlot(*)[SND_PLAY_SLOT_COUNT]) & inv_SND_playSlots);
+    remaining = SND_PLAY_SLOT_COUNT - 1;
 
     do {
         if (slot->inUse != 0) {
@@ -494,8 +517,8 @@ void SND_fn_vResumeAllSnd(void)
     s32 newerStamp;
     PlaySnd* slot;
 
-    remaining = 0x3F;
-    slot = (*(PlaySnd(*)[64]) & inv_SND_playSlots);
+    remaining = SND_PLAY_SLOT_COUNT - 1;
+    slot = (*(PlaySnd(*)[SND_PLAY_SLOT_COUNT]) & inv_SND_playSlots);
     g_lCurrentGlobalPauseInstance = g_lCurrentGlobalPauseInstance - 1;
     do {
         stamp = g_lCurrentGlobalPauseInstance;
@@ -888,7 +911,7 @@ void func_001609D8(void)
     s32 remaining;
     PlaySndSlot* slot;
 
-    remaining = 0x3F;
+    remaining = SND_PLAY_SLOT_COUNT - 1;
     slot = inv_SND_playSlots;
     do {
         s32 bit0;

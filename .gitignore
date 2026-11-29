@@ -14,9 +14,9 @@ build.ninja
 .splache
 compile_commands.json
 objdiff.json
-config/revo.slinky.yaml
-config/revo.undefined_funcs_auto.txt
-config/revo.undefined_syms_auto.txt
+config/*/revo.slinky.yaml
+config/*/revo.undefined_funcs_auto.txt
+config/*/revo.undefined_syms_auto.txt
 __pycache__/
 *.pyc
 .DS_Store

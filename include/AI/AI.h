@@ -123,6 +123,13 @@ typedef enum tdeKeyWordId_ {
     eNbKeyWord = 0x01E
 } tdeKeyWordId_;
 
+/* The Japanese build has one more condition before the camera ones. */
+#ifdef VERSION_JPN
+#define AI_COND_JPN_EXTRA 1
+#else
+#define AI_COND_JPN_EXTRA 0
+#endif
+
 typedef enum tdeCondId_ {
     eCond_Et = 0x000,
     eCond_Ou = 0x001,
@@ -240,28 +247,28 @@ typedef enum tdeCondId_ {
     eCond_IsInModel = 0x071,
     eCond_IsInDemoMode = 0x075,
     eCond_IsTooFar = 0x07A,
-    eCond_Cam_IsActive = 0x07F,
-    eCond_Cam_IsViewportOwner = 0x080,
-    eCond_Cam_IsFlagNoDynamicTarget = 0x081,
-    eCond_Cam_IsFlagNoAverageMoveTgtPerso = 0x082,
-    eCond_Cam_IsFlagNoParseCutAngle = 0x083,
-    eCond_Cam_IsFlagNoVisibility = 0x084,
-    eCond_Cam_IsFlagNoVisibilityWithDynHie = 0x085,
-    eCond_Cam_IsFlagNoDynChangeTheta = 0x086,
-    eCond_Cam_IsFlagNoShiftUntilPosReached = 0x087,
-    eCond_Cam_IsFlagNoDynSpeed = 0x088,
-    eCond_Cam_IsFlagNoLinearParsing = 0x089,
-    eCond_Cam_IsFlagNoLinearInertia = 0x08A,
-    eCond_Cam_IsFlagNoAngularParsing = 0x08B,
-    eCond_Cam_IsFlagNoAngularInertia = 0x08C,
-    eCond_Cam_IsFlagNoTargetParsing = 0x08D,
-    eCond_Cam_IsFlagNoTargetInertia = 0x08E,
-    eCond_Cam_IsFlagNoObstacle = 0x08F,
-    eCond_Cam_IsFlagFixedOrientation = 0x090,
-    eCond_Cam_IsFlagForcedPosition = 0x091,
-    eCond_Cam_IsFlagForcedTarget = 0x092,
-    eCond_Cam_IsFlagForcedAxis = 0x093,
-    eNbCond = 0x094
+    eCond_Cam_IsActive = 0x07F + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsViewportOwner = 0x080 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoDynamicTarget = 0x081 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoAverageMoveTgtPerso = 0x082 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoParseCutAngle = 0x083 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoVisibility = 0x084 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoVisibilityWithDynHie = 0x085 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoDynChangeTheta = 0x086 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoShiftUntilPosReached = 0x087 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoDynSpeed = 0x088 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoLinearParsing = 0x089 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoLinearInertia = 0x08A + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoAngularParsing = 0x08B + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoAngularInertia = 0x08C + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoTargetParsing = 0x08D + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoTargetInertia = 0x08E + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagNoObstacle = 0x08F + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagFixedOrientation = 0x090 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagForcedPosition = 0x091 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagForcedTarget = 0x092 + AI_COND_JPN_EXTRA,
+    eCond_Cam_IsFlagForcedAxis = 0x093 + AI_COND_JPN_EXTRA,
+    eNbCond = 0x094 + AI_COND_JPN_EXTRA
 } tdeCondId_;
 
 typedef enum tdeOperatorId_ {

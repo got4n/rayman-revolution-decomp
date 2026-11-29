@@ -13,6 +13,11 @@
 #define CD_DISK_READY 2
 #define CD_TRACE_READ_ERRORS 0
 
+#ifdef VERSION_JPN
+/* The Japanese build has the CD file system traces compiled out. */
+#define printf(args...)
+#endif
+
 void freemem(void* pointer);
 void FMN_SCE_CD_ISOify(char** path);
 void inv_FMN_fn_lWaitCdReady(s32 mode);
@@ -25,6 +30,48 @@ s32 gu_FMN_SCE_CD_ReadSectors(u32 lsn, u32 sectors, void* buffer);
 char* index(char* string, s32 character);
 char* rindex(char* string, s32 character);
 
+#ifdef VERSION_JPN
+s32 FMN_SCE_CD_Open(char* path, s32 mode)
+{
+    char name[0x200];
+    CdFileLoc* file;
+    s32 slot;
+    u32 size;
+    FmnFileDescriptor* entry;
+    u32 length;
+    u32 maxPath;
+
+    if (strlen(path) >= sizeof(name) - 1) {
+        return -1;
+    }
+    length = strlen(path);
+    maxPath = CD_MAX_PATH;
+    if (maxPath < length) {
+        return -1;
+    }
+
+    FMN_SCE_CD_ISOify(&path);
+    strcpy(name, path);
+    file = malloc(0x20);
+    inv_FMN_fn_lWaitCdReady(0);
+    if (sceCdSearchFile(file, name) == 0) {
+        freemem(file);
+        return -1;
+    }
+
+    sceCdDiskReady(0);
+    slot = gu_FMN_iFindVirtualHandle();
+    if (slot < CD_VIRTUAL_FILES) {
+        size = file->size;
+        entry = &inv_FMN_virtualFileTable[slot];
+        entry->kind = 1;
+        entry->size = size;
+        entry->handle.cd = file;
+        entry->position = 0;
+    }
+    return slot;
+}
+#else
 s32 FMN_SCE_CD_Open(char* path, s32 mode)
 {
     char* name;
@@ -69,6 +116,7 @@ s32 FMN_SCE_CD_Open(char* path, s32 mode)
     }
     return slot;
 }
+#endif
 
 s32 inv_FMN_fn_lLogCdError(void)
 {
@@ -115,9 +163,24 @@ s32 inv_FMN_fn_lReadCdSectorRetry(u32 lsn, void* buffer)
 {
     u8 mode[3];
 
+#ifdef VERSION_PAL
+    /* PAL does not wait for the drive before the first read, and has no retry flag. */
+    sceCdDiskReady(0);
     mode[0] = 0;
     mode[1] = 1;
     mode[2] = 0;
+#else
+    mode[0] = 0;
+    mode[1] = 1;
+    mode[2] = 0;
+#endif
+#ifdef VERSION_PAL
+    while (sceCdRead(lsn, 1, buffer, mode) != 1 || sceCdSync(0) != 0 || sceCdGetError() != 0) {
+        printf("retrying cd read\n");
+        while (sceCdDiskReady(0) != CD_DISK_READY) {
+        }
+    }
+#else
     while (sceCdDiskReady(0) != CD_DISK_READY) {
     }
     inv_FMN_bCdReadRetrying = 0;
@@ -128,6 +191,7 @@ s32 inv_FMN_fn_lReadCdSectorRetry(u32 lsn, void* buffer)
         }
     }
     inv_FMN_bCdReadRetrying = 0;
+#endif
     return 1;
 }
 
@@ -135,9 +199,24 @@ s32 gu_FMN_SCE_CD_ReadSectors(u32 lsn, u32 sectors, void* buffer)
 {
     u8 mode[3];
 
+#ifdef VERSION_PAL
+    sceCdDiskReady(0);
+#endif
     mode[0] = 0;
     mode[1] = 1;
     mode[2] = 0;
+#ifdef VERSION_PAL
+    while (sceCdDiskReady(0) != CD_DISK_READY) {
+    }
+    while (sceCdRead(lsn, sectors, buffer, mode) != 1 || sceCdSync(0) != 0 ||
+           sceCdGetError() != 0) {
+        if (CD_TRACE_READ_ERRORS)
+            printf("Read cmd fail :%d\n", sceCdGetError());
+        printf("retrying cd read\n");
+        while (sceCdDiskReady(0) != CD_DISK_READY) {
+        }
+    }
+#else
     while (sceCdDiskReady(0) != CD_DISK_READY) {
     }
     inv_FMN_bCdReadRetrying = 0;
@@ -151,6 +230,7 @@ s32 gu_FMN_SCE_CD_ReadSectors(u32 lsn, u32 sectors, void* buffer)
         }
     }
     inv_FMN_bCdReadRetrying = 0;
+#endif
     return 1;
 }
 

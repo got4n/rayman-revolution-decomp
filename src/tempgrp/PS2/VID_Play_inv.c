@@ -31,6 +31,8 @@ void sceGsPutDispEnv(u8* environment);
 
 void func_00215668(void)
 {
+#ifndef VERSION_PAL
+    /* The CD retry icon is not in the PAL build. */
     if (inv_FMN_bCdReadRetrying != 0) {
         inv_VID_fn_vBuildImagePacket(inv_MPEG_retryIconPackets, inv_MPEG_retryIconOn, 0x32,
                       g_lVIDEO_WantedHeight - 0x42, 0x10, 0x10);
@@ -42,6 +44,7 @@ void func_00215668(void)
         inv_VID_fn_vBuildImagePacket(inv_MPEG_retryIconPackets + 0x100, inv_MPEG_retryIconOff, 0x32,
                       g_lVIDEO_WantedHeight - 0x42 + g_lVIDEO_WantedHeight, 0x10, 0x10);
     }
+#endif
 
     inv_VID_fn_vBuildImagePacket(inv_MPEG_picturePackets, inv_MPEG_pictureBuffer, inv_MPEG_pictureX,
                   inv_MPEG_pictureY, inv_MPEG_decoder[0], inv_MPEG_decoder[1]);
@@ -51,8 +54,11 @@ void func_00215668(void)
 
     sceGsPutDispEnv(inv_MPEG_gsDoubleBuffer + inv_MPEG_displayBuffer * 0x28);
     sceGsSyncPath(0, 0);
+#if !defined(VERSION_PAL) && !defined(VERSION_JPN)
+    /* the Japanese build builds the retry icon packets but never sends them */
     inv_VID_fn_vStartPacketTransfer(inv_MPEG_retryIconPackets + inv_MPEG_displayBuffer * 0x100);
     sceGsSyncPath(0, 0);
+#endif
     inv_VID_fn_vStartPacketTransfer(inv_MPEG_picturePackets + inv_MPEG_displayBuffer * 0x1900);
     inv_MPEG_displayBuffer = 1 - inv_MPEG_displayBuffer;
 }
@@ -76,8 +82,14 @@ s32 inv_VID_fn_bPlayMovie(char* path)
 {
     RwRaster* raster;
 
+#ifdef VERSION_JPN
+    /* bottom right corner, 16 pixels from the edges */
+    inv_MPEG_pictureX = (f32) g_lVIDEO_WantedWidth - 128.0f - 16.0f;
+    inv_MPEG_pictureY = (f32) g_lVIDEO_WantedHeight - 128.0f - 16.0f;
+#else
     inv_MPEG_pictureX = (g_lVIDEO_WantedWidth - 0x80) >> 1;
     inv_MPEG_pictureY = (f32) g_lVIDEO_WantedHeight - 148.0f;
+#endif
     if (inv_VID_fn_vBuildMoviePath(path, &inv_MPEG_bitstreamBuffer, &inv_MPEG_bitstreamSize) < 0) {
         return -1;
     }
@@ -99,8 +111,10 @@ s32 inv_VID_fn_bPlayMovie(char* path)
     RwCameraShowRaster(inv_GLI_currentCamera, NULL, 0);
 
     inv_MPEG_displayBuffer = D_00393C10 == 0;
+#ifndef VERSION_PAL
     memset(inv_MPEG_retryIconOn, 0, 0x400);
     memset(inv_MPEG_retryIconOn, 0xFF, 4);
     memset(inv_MPEG_retryIconOff, 0, 0x400);
+#endif
     return 0;
 }

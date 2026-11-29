@@ -254,4 +254,7 @@ void RW3_fn_vCreateAllRWObjectLEVEL(void)
     inv_RW3_fn_bCreateLevelLights();
     RwFreeListPurgeAllFreeLists();
     D_00393658 = 1;
+#ifdef VERSION_JPN
+    inv_GLI_renderContext->appliedFogParameters = NULL;
+#endif
 }

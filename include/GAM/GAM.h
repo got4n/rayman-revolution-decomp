@@ -655,7 +655,13 @@ extern s32 inv_SAV_fn_bDeleteSlot(struct SaveSlot* slot);
 extern s32 inv_SAV_fn_bLoadSlotData(struct SaveSlot* slot);
 extern s32 inv_fn_bIsSaveSlotValid(struct SaveSlotInfo* info);
 extern struct SaveSlot* inv_SAV_fn_p_stAllocateSaveSlot(s16 id, char* name);
+#ifdef VERSION_JPN
+/* checkSpace: test the free space first; otherwise only that the card is formatted. */
+extern s32 inv_SAV_fn_bSaveCurrentGame(struct SaveSlot* slot, u8 checkSpace);
+extern u8 inv_SAV_fn_bWasCardChanged(void);
+#else
 extern s32 inv_SAV_fn_bSaveCurrentGame(struct SaveSlot* slot);
+#endif
 extern s32 inv_SAV_fn_bSaveSelectedSlot(struct SaveSlot* slot);
 extern struct SaveSlot* inv_SAV_fn_p_stGetSlotByIndex(s16 id);
 extern char* inv_SAV_fn_szGetSlotComment(struct SaveSlot* slot);

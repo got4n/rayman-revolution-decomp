@@ -33,12 +33,19 @@ AdpcmData* fn_pstIsValidVoiceTdstAdpcmMngr(AdpcmManager* manager, AdpcmData* voi
 {
     AdpcmData* result = NULL;
 
+#ifdef VERSION_PAL
+    /* PAL has no bounds check, only the stride one. */
+    if (((u32) voice - (u32) manager->voices) % sizeof(AdpcmData) == 0) {
+        result = voice;
+    }
+#else
     if (voice >= manager->voices && voice < &manager->voices[ADPCM_VOICE_COUNT]) {
         result = NULL;
         if (((u32) voice - (u32) manager->voices) % sizeof(AdpcmData) == 0) {
             result = voice;
         }
     }
+#endif
     return result;
 }
 

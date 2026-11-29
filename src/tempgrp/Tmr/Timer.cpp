@@ -102,13 +102,23 @@ s32 TMR_fn_wReadTimer(TimerReadStateView* timer)
         rounded0 = inv_MTH_fn_lToIntegerOrdered(
             (((f32) (u32) ticks * 2.0f) / (rate = timer->rate) + 1.0f) * 0.5f);
         timer->stepCount = rounded0;
+#ifdef VERSION_PAL
+        /* PAL only guards the measured step, not the demo one. */
+        if (rounded0 == 0) {
+            timer->stepCount = 1;
+        }
+#endif
     }
 
+#ifdef VERSION_PAL
+    step = timer->stepCount;
+#else
     step = timer->stepCount;
     if (step == 0) {
         timer->stepCount = 1;
         step = 1;
     }
+#endif
 
     count = step;
     rounded1 = inv_MTH_fn_lToInteger(count * rate);

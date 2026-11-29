@@ -6,6 +6,8 @@
 
 void freemem(void* block);
 
+void freemem(void* block);
+
 UbiDirectory* ubi_directory_Factory(UbiDirectory* parent, char* name)
 {
     UbiDirectory* directory = malloc(sizeof(UbiDirectory));
@@ -142,6 +144,9 @@ UbiDirectory* func_00217158(UbiDirectory* directory, char* path)
                 }
             }
         }
+#ifdef VERSION_JPN
+        freemem(name);
+#endif
     }
     return found;
 }

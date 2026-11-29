@@ -1,0 +1,22 @@
+USA -> NTSC-K (SLPM_675.19) port report
+functions: 5651, same code: 5651 (5651 byte-identical), changed: 0
+gp: 0x39A6F0 -> 0x39A6F0
+data addresses seen in code: 3051
+
+## Changed functions (USA address, size, name, target address)
+
+## Must be fixed by hand: 0
+
+## C units built from the retail assembly: 0
+
+## Not placed (USA address kept): 0
+
+## Placed, but not proven: 4
+symbol aBaslus20138 0x00389C40 -> 0x00389C40: contents differ
+undefined aBaslus20138 0x00389C40 -> 0x00389C40: contents differ
+
+## Registered C data that differs: 4
+c_rodata main/GamSave at 0x00389D50: retail bytes differ from USA
+c_rodata main/GamSave: string at +0x0 changed to 'BKSLPM-67519%s'
+c_rodata main/mcmngr at 0x00389BC0: retail bytes differ from USA
+c_rodata main/mcmngr: string at +0x80 changed to 'BKSLPM-67519*'

@@ -332,6 +332,26 @@ s32 inv_fn_bLoadLevelTextureDictionaries(char* name)
                 FMN_Read(file, memory.start, 1, length);
                 FMN_Close(file);
                 stream = RwStreamOpen(RW_STREAM_MEMORY, RW_STREAM_READ, &memory);
+#ifdef VERSION_PAL
+                /* PAL gives up on the first bad file, leaving the stream open. */
+                if (stream != NULL) {
+                    if (RwStreamFindChunk(stream, RW_CHUNK_TEXDICTIONARY, NULL, NULL)) {
+                        inv_RW3_fn_vUseHeapForTexDictionary();
+                        slot++;
+                        dictionary = RwTexDictionaryStreamRead(stream);
+                        inv_RW3_fn_vUseMallocForTexDictionary();
+                        RwStreamClose(stream, NULL);
+                        inv_RW3_levelTexDictionaries[slot] = dictionary;
+                        inv_MEM_fn_vFreeLevelSlotHeap(1);
+                        continue;
+                    }
+                    printf("ERROR -> BAD TexDictionary File : %s\n", path);
+                    return 0;
+                } else {
+                    printf("ERROR -> Cannot open TexDictionary File : %s\n", path);
+                    return 0;
+                }
+#else
                 if (stream != NULL) {
                     if (RwStreamFindChunk(stream, RW_CHUNK_TEXDICTIONARY, NULL, NULL)) {
                         inv_RW3_fn_vUseHeapForTexDictionary();
@@ -347,6 +367,7 @@ s32 inv_fn_bLoadLevelTextureDictionaries(char* name)
                 }
                 inv_RW3_levelTexDictionaries[slot] = dictionary;
                 inv_MEM_fn_vFreeLevelSlotHeap(1);
+#endif
             }
         } while (opened || part == 0);
     }

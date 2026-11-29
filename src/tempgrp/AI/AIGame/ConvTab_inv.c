@@ -15,7 +15,7 @@ s8* func_001E6F40(u16 index)
 
 s32 func_001E6F60(void)
 {
-    return 148;
+    return eNbCond;
 }
 
 AIFieldAccessFn fn_p_fn_pGetFieldGetFunctionPtr(u16 eFieldId)

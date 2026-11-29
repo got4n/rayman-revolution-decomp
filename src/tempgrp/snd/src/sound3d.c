@@ -42,6 +42,15 @@ void stop_un_son_objet(void*, s32, void*);
 void desinit_object_type(void);
 void inv_SND_fn_vFreeAllVolumeLines(void);
 void fn_vChangeVolumeForType(s32, s32);
+
+/* Lines of the original sound3d.c given to the thread tracer. The PAL file is
+ * a few lines shorter in places, so the same call reports an earlier line. */
+#ifdef VERSION_PAL
+#define SOUND3D_LINE(usa, pal) (pal)
+#else
+#define SOUND3D_LINE(usa, pal) (usa)
+#endif
+
 void stop_son_type_all(s32);
 void inv_MOD_fn_vNoOp(void);
 
@@ -418,7 +427,11 @@ void* pre_associe_sound(void)
 {
     Association* entry;
 
+#ifdef VERSION_PAL
+    if (dword_3D80E8[0] >= 0x41) { /* PAL allows 65 associations, USA 100 */
+#else
     if (dword_3D80E8[0] >= 0x64) {
+#endif
         SND_fn_vDisplayErrorEx(0x12, unk_393858, 3);
         return 0;
     }
@@ -665,7 +678,7 @@ void SND_fn_vStopSoundFromHandle(u32 ownerValue)
     Association* node;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0x2CE);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", 0x2CE);
     node = association.first;
     while (node != 0) {
         if (node->handle == ownerValue) {
@@ -682,6 +695,18 @@ void stop_son_type_all(s32 type)
     Association* entry;
     Association* next;
 
+#ifdef VERSION_PAL
+    /* PAL only drops the playing entries of that type. */
+    for (entry = association.first, next = entry ? entry->next : NULL;
+         entry != NULL; entry = next, next = entry ? entry->next : NULL) {
+        if (entry->active) {
+            if (entry->type == type) {
+                SND_fn_vStopSnd((PlaySndSlot*) entry->snd);
+                erase_association((s32*) entry);
+            }
+        }
+    }
+#else
     for (entry = association.first, next = entry ? entry->next : NULL;
          entry != NULL; entry = next, next = entry ? entry->next : NULL) {
         if (entry->type == type) {
@@ -690,6 +715,7 @@ void stop_son_type_all(s32 type)
             erase_association((s32*) entry);
         }
     }
+#endif
 }
 
 void stop_son_all(void)
@@ -949,7 +975,9 @@ void fill_pre_filled_param(s32 object, s32 obj, s32 type, _SoundParam* param)
         micro = micros_sound.head;
         if (object != -1 || obj != object) {
             selectedMicroIndex = -1;
-            selectedDistance = 32000.0f;
+#ifndef VERSION_PAL
+            selectedDistance = 32000.0f; /* PAL leaves it unset until the first micro */
+#endif
             index = 0;
             if (micro != 0) {
                 do {
@@ -1346,7 +1374,7 @@ s32 SND_fn_iDesInitSound(void)
         g_bInitDoneSound = 0;
         SND_fn_vDestroyAllMicroSound();
         SND_fn_vEnterCriticalSectionThreadSnd_();
-        SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0x6DD);
+        SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0x6DD, 0x6D7));
         stop_son_all();
         desinit_object_type();
         inv_SND_fn_vFreeAllVolumeLines();
@@ -1393,7 +1421,7 @@ void fn_vRajAllVolumeForLine(s32* object)
     u8* bp;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0x755);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0x755, 0x74F));
     bp = (u8*) &blk;
     ((_SoundParam*) bp)->microCount = g_iNbActiveMicros;
     assoc = association.first;
@@ -1499,7 +1527,7 @@ void SND_fn_vSynchroSound(void)
     lastType = -1;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0x7D0);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0x7D0, 0x7CA));
 
     for (micro = micros_sound.head; micro != NULL; micro = micro->next) {
         GetMicroParam((s32) micro, &microParams);
@@ -1564,6 +1592,26 @@ s32 SND_fn_lSendRequestSound(s32 superObject, s32 a1, s32 eventRef, s32 a3, SndE
 
 s32 inv_SND_fn_lSendStopRequestSound(void* unk0, void* a1, void* a2, s32* a3, void* unk4, s32 a5)
 {
+#ifdef VERSION_PAL
+    s32 ok; /* never set, like flag: the retail code reads whatever is there */
+    s32 flag;
+
+    if (a3 == 0) {
+        return -2;
+    }
+    SND_fn_vEnterCriticalSectionThreadSnd_();
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", 0x886);
+    if (a3[1] == 1) {
+        stop_un_son_objet(a1, (s32) a2, a3);
+    } else {
+        SND_fn_vDisplayError(0x13, (*(u8(*)[]) & unk_393858));
+    }
+    fnSetLastEventForSoundObjectType((s32) a2, (s32) a3);
+    SND_fn_vQuitCriticalSectionThreadSnd();
+    if (ok == 0) {
+        return -2;
+    }
+#else
     s32 flag;
     s32 state;
 
@@ -1572,7 +1620,7 @@ s32 inv_SND_fn_lSendStopRequestSound(void* unk0, void* a1, void* a2, s32* a3, vo
     }
     SND_fn_vEnterCriticalSectionThreadSnd_();
     state = 1;
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0x88E);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", 0x88E);
     if (a3[1] == state) {
         stop_un_son_objet(a1, (s32) a2, a3);
     } else {
@@ -1580,6 +1628,7 @@ s32 inv_SND_fn_lSendStopRequestSound(void* unk0, void* a1, void* a2, s32* a3, vo
     }
     fnSetLastEventForSoundObjectType((s32) a2, (s32) a3);
     SND_fn_vQuitCriticalSectionThreadSnd();
+#endif
     if (a5 == 0) {
         return 1;
     }
@@ -1607,7 +1656,7 @@ s32 SND_fn_lSendRequestChannelSound(s32 a0, s32 a1, s32 a2, _SND_tdstBlockEvent*
         return -2;
     }
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0x8E7);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0x8E7, 0x8DF));
     counter = HandleCallback;
     pBuf = buf;
     ((_SoundParam*) buf)->microCount = g_iNbActiveMicros;
@@ -1716,7 +1765,7 @@ s32 SND_fn_rGetPosSound(s32 id)
 
     found = 0;
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0x98D);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0x98D, 0x985));
     node = association.first;
     while (node != 0) {
         if (node->handle == id) {
@@ -1755,7 +1804,7 @@ s32 SND_fn_rGetLengthSound(s32 id)
 void SND_fn_vKillChannelSound(s32 channel, s32 object, s32 type)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0x9DF);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0x9DF, 0x9D7));
     if (channel != -1) {
         *get_association_channel(channel, object, type, 0) = 0;
     }
@@ -1765,7 +1814,7 @@ void SND_fn_vKillChannelSound(s32 channel, s32 object, s32 type)
 void SND_fn_vSetRetChannelTypeSound(s32 lIndice, SND_tstObjectSoundInfoBlock* pstInfo)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xA05);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xA05, 0x9FD));
 
     ((SND_tdstObjectSoundRecord*) (lIndice * 0x74 + inv_SND_objectSoundTypes))->info.block =
         *pstInfo;
@@ -1777,7 +1826,7 @@ void SND_fn_vSetRetChannelTypeSound(s32 lIndice, SND_tstObjectSoundInfoBlock* ps
 void SND_fn_vKillObjectSound2(s32 object, s32 typeIndex)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xA1A);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xA1A, 0xA12));
     stop_all_son_objet(object, typeIndex);
     fn_vResetVolumeForObject(object, typeIndex);
     SND_fn_vQuitCriticalSectionThreadSnd();
@@ -1786,14 +1835,14 @@ void SND_fn_vKillObjectSound2(s32 object, s32 typeIndex)
 void SND_fn_vKillObjectSound(void)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xA32);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xA32, 0xA2A));
     SND_fn_vQuitCriticalSectionThreadSnd();
 }
 
 void SND_fn_vKillAllObjectTypeSound(s32 typeIndex)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xA48);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xA48, 0xA40));
     stop_son_type_all(typeIndex);
     fn_vChangeVolumeForType(typeIndex, 0x7F);
     SND_fn_vQuitCriticalSectionThreadSnd();
@@ -1805,7 +1854,7 @@ void SND_fn_vKillAllObjectSound(void)
 
     typeIndex = 0;
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xA5C);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xA5C, 0xA54));
     stop_son_all();
     if (gi_NbObjectType > 0) {
         do {
@@ -1819,7 +1868,7 @@ void SND_fn_vKillAllObjectSound(void)
 void SND_fn_vKillAllObjectButTypeSound(s32 typeIndex)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xA6F);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xA6F, 0xA67));
     stop_son_type_but_all(typeIndex);
     SND_fn_vQuitCriticalSectionThreadSnd();
 }
@@ -1833,7 +1882,7 @@ long SND_fn_lCreateMicroSound(void)
     long result;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xA83);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xA83, 0xA7B));
     count = g_iNbActiveMicros;
     if (count == 5) {
         SND_fn_vDisplayError(0x1D, (*(char(*)[]) & unk_393858));
@@ -1891,7 +1940,7 @@ void SND_fn_vDestroyMicroSound(s32* node)
     s32 value;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xAA9);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xAA9, 0xAA1));
     g_iNbActiveMicros = g_iNbActiveMicros - 1;
     linkOrOwner = (s32*) node[1];
     if (linkOrOwner != (s32*) 0) {
@@ -1943,7 +1992,7 @@ void SND_fn_vDestroyAllMicroSound(void)
     s32 value;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xAC4);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xAC4, 0xABC));
     g_iNbActiveMicros = 0;
     node = (s32*) micros_sound.head;
 L_loop:
@@ -1997,7 +2046,7 @@ L_loop:
 void SND_fn_vSetRetMicroSound(_tdstAllRetMicroSound* src)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xADD);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xADD, 0xAD5));
     inv_MOD_fn_vNoOp();
     g_st_pfnRetMicroSound = *src;
     SND_fn_vQuitCriticalSectionThreadSnd();
@@ -2009,7 +2058,7 @@ VLNode* SND_fn_lAddVolumeLineSound(void)
     VLNode* tail;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xAEF);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xAEF, 0xAE7));
     if (nb_volume_lines == 0) {
         *(s32*) g_VolumeLines = 0;
         ((VLList*) g_VolumeLines)->last = 0;
@@ -2107,7 +2156,7 @@ s32 SND_fn_lAddObjectTypeSound2(void* callbacks, VLNode* volumeLine)
     SndObjectVolumeListView* volumes;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xB7A);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xB7A, 0xB72));
     if (gi_NbObjectType == 0) {
         count = 0;
         inv_SND_objectSoundTypes = (s32) SND_fn_pvMallocSndEx(0, 0x74);
@@ -2141,7 +2190,7 @@ s32 SND_fn_lAddObjectTypeSound2(void* callbacks, VLNode* volumeLine)
 void SND_fn_vSetRetObjectTypeSound(s32 lIndice, s32 lSource)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xBB8);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xBB8, 0xBB0));
     if (lIndice < 0 || lIndice >= gi_NbObjectType) {
         SND_fn_vDisplayError(0x1D, unk_393858);
     } else {
@@ -2209,7 +2258,7 @@ void SND_fn_vPauseSound(void)
     printf("START SND_fn_vPauseSound\n");
     if (g_bInitDoneSound != 0) {
         SND_fn_vEnterCriticalSectionThreadSnd_();
-        SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xC1E);
+        SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xC1E, 0xC16));
         SND_fn_vPauseAllSnd();
         SND_fn_vQuitCriticalSectionThreadSnd();
     }
@@ -2221,7 +2270,7 @@ void SND_fn_vResumeSound(void)
     printf("START SND_fn_vResumeSound\n");
     if (g_bInitDoneSound != 0) {
         SND_fn_vEnterCriticalSectionThreadSnd_();
-        SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xC2E);
+        SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xC2E, 0xC26));
         SND_fn_vResumeAllSnd();
         SND_fn_vQuitCriticalSectionThreadSnd();
     }
@@ -2235,7 +2284,7 @@ void SND_fn_vResumeSound(void)
         return;                                                                                    \
     }                                                                                              \
     SND_fn_vEnterCriticalSectionThreadSnd_();                                                      \
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", traceLine);                                         \
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", traceLine);                                         \
     node = association.first;                                                                  \
     if (node != 0) {                                                                               \
         do {                                                                                       \
@@ -2253,12 +2302,12 @@ void SND_fn_vResumeSound(void)
 
 void SND_fn_vPauseObjectSound(s32 object, s32 typeIndex)
 {
-    SOUND_CONTROL_OBJECT(object, typeIndex, 0xC43, SND_fn_vPauseSnd);
+    SOUND_CONTROL_OBJECT(object, typeIndex, SOUND3D_LINE(0xC43, 0xC3B), SND_fn_vPauseSnd);
 }
 
 void SND_fn_vResumeObjectSound(s32 object, s32 typeIndex)
 {
-    SOUND_CONTROL_OBJECT(object, typeIndex, 0xC5D, SND_fn_vResumeSnd);
+    SOUND_CONTROL_OBJECT(object, typeIndex, SOUND3D_LINE(0xC5D, 0xC55), SND_fn_vResumeSnd);
 }
 
 #define SOUND_CONTROL_TYPES(typeIndex, comparison, traceLine, operation)                           \
@@ -2268,7 +2317,7 @@ void SND_fn_vResumeObjectSound(s32 object, s32 typeIndex)
         return;                                                                                    \
     }                                                                                              \
     SND_fn_vEnterCriticalSectionThreadSnd_();                                                      \
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", traceLine);                                         \
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", traceLine);                                         \
     node = association.first;                                                                  \
     if (node != 0) {                                                                               \
         do {                                                                                       \
@@ -2284,22 +2333,22 @@ void SND_fn_vResumeObjectSound(s32 object, s32 typeIndex)
 
 void SND_fn_vPauseTypeSound(s32 typeIndex)
 {
-    SOUND_CONTROL_TYPES(typeIndex, ==, 0xC7B, SND_fn_vPauseSnd);
+    SOUND_CONTROL_TYPES(typeIndex, ==, SOUND3D_LINE(0xC7B, 0xC73), SND_fn_vPauseSnd);
 }
 
 void SND_fn_vResumeTypeSound(s32 typeIndex)
 {
-    SOUND_CONTROL_TYPES(typeIndex, ==, 0xC96, SND_fn_vResumeSnd);
+    SOUND_CONTROL_TYPES(typeIndex, ==, SOUND3D_LINE(0xC96, 0xC8E), SND_fn_vResumeSnd);
 }
 
 void SND_fn_vPauseButOneTypeSound(s32 typeIndex)
 {
-    SOUND_CONTROL_TYPES(typeIndex, !=, 0xCB3, SND_fn_vPauseSnd);
+    SOUND_CONTROL_TYPES(typeIndex, !=, SOUND3D_LINE(0xCB3, 0xCAB), SND_fn_vPauseSnd);
 }
 
 void SND_fn_vResumeButOneTypeSound(s32 typeIndex)
 {
-    SOUND_CONTROL_TYPES(typeIndex, !=, 0xCCD, SND_fn_vResumeSnd);
+    SOUND_CONTROL_TYPES(typeIndex, !=, SOUND3D_LINE(0xCCD, 0xCC5), SND_fn_vResumeSnd);
 }
 
 void SND_fn_vForceReleaseDriverSound(void)
@@ -2491,7 +2540,7 @@ void SND_fn_vSetNbVoiceWishedSound(s32 count)
 void SND_fn_vChangeVolumeSound(s32 object, s32 typeIndex, s32 volume)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE0C);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE0C, 0xE04));
     fn_vChangeVolumeForObject(object, typeIndex, volume);
     SND_fn_vSynchroSound();
     SND_fn_vQuitCriticalSectionThreadSnd();
@@ -2500,7 +2549,7 @@ void SND_fn_vChangeVolumeSound(s32 object, s32 typeIndex, s32 volume)
 void SND_fn_vResetVolumeSound(s32 object, s32 typeIndex)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE19);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE19, 0xE11));
     fn_vResetVolumeForObject(object, typeIndex);
     SND_fn_vSynchroSound();
     SND_fn_vQuitCriticalSectionThreadSnd();
@@ -2511,7 +2560,7 @@ s32 SND_fn_lGetVolumeObjectSound(s32 object, s32 typeIndex)
     s32 volume;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE28);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE28, 0xE20));
     volume = fn_lGetVolumeForObject(object, typeIndex);
     SND_fn_vQuitCriticalSectionThreadSnd();
     return volume;
@@ -2522,7 +2571,7 @@ void SND_fn_vChangeVolumeAllObjectButOneSound(s32 skip8, s32 skipC, s32 vol)
     Association* node;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE3F);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE3F, 0xE37));
     node = association.first;
     if (node != 0) {
         do {
@@ -2545,7 +2594,7 @@ void SND_fn_vResetVolumeAllObjectButOneSound(s32 excludeObj, s32 excludeSnd)
     Association* node;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE54);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE54, 0xE4C));
     node = association.first;
     if (node != 0) {
         do {
@@ -2566,7 +2615,7 @@ void SND_fn_vResetVolumeAllObjectButOneSound(s32 excludeObj, s32 excludeSnd)
 void SND_fn_vChangeVolumeTypeSound(s32 typeIndex, s32 volume)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE6C);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE6C, 0xE64));
     fn_vChangeVolumeForType(typeIndex, volume);
     SND_fn_vSynchroSound();
     SND_fn_vQuitCriticalSectionThreadSnd();
@@ -2575,7 +2624,7 @@ void SND_fn_vChangeVolumeTypeSound(s32 typeIndex, s32 volume)
 void SND_fn_vResetVolumeTypeSound(s32 typeIndex)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE79);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE79, 0xE71));
     fn_vChangeVolumeForType(typeIndex, 0x7F);
     SND_fn_vSynchroSound();
     SND_fn_vQuitCriticalSectionThreadSnd();
@@ -2585,7 +2634,7 @@ s32 SND_fn_lGetVolumeTypeSound(s32 typeIndex)
 {
     s32 volume;
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE88);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE88, 0xE80));
     volume = fn_lGetVolumeForType(typeIndex);
     SND_fn_vQuitCriticalSectionThreadSnd();
     return volume;
@@ -2597,7 +2646,7 @@ void SND_fn_vChangeVolumeButOneTypeSound(s32 skip, s32 vol)
 
     typeIndex = 0;
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xE9D);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xE9D, 0xE95));
     if (gi_NbObjectType > 0) {
         do {
             if (typeIndex != skip) {
@@ -2616,7 +2665,7 @@ void SND_fn_vResetVolumeButOneTypeSound(s32 skip)
 
     typeIndex = 0;
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xEAE);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xEAE, 0xEA6));
     if (gi_NbObjectType > 0) {
         do {
             if (typeIndex != skip) {
@@ -2634,7 +2683,7 @@ void SND_fn_vChangeVolumeAllObjectSound(s32 obj, s32 vol)
     Association* node;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xEC6);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xEC6, 0xEBE));
     node = association.first;
     if (node != 0) {
         do {
@@ -2655,7 +2704,7 @@ void SND_fn_vResetVolumeAllObjectSound(s32 obj)
     Association* node;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xEDB);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xEDB, 0xED3));
     node = association.first;
     if (node != 0) {
         do {
@@ -2677,7 +2726,7 @@ void SND_fn_vChangeVolumeAllTypeSound(s32 vol)
 
     typeIndex = 0;
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xEF5);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xEF5, 0xEED));
     if (gi_NbObjectType > 0) {
         do {
             fn_vChangeVolumeForType(typeIndex, vol);
@@ -2694,7 +2743,7 @@ void SND_fn_vResetVolumeAllTypeSound(void)
 
     typeIndex = 0;
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sound3d.c", 0xF05);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sound3d.c", SOUND3D_LINE(0xF05, 0xEFD));
     if (gi_NbObjectType > 0) {
         do {
             fn_vResetVolumeForType(typeIndex);

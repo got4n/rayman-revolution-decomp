@@ -18,6 +18,15 @@ SECTIONS_TO_REALIGN_PER_TOOL: dict[str, dict[str, int]] = {
         ".sbss": 0x4,
         ".bss": 0x10,
     },
+    # game code taken from the retail assembly: aligned like a C object
+    "gas_game": {
+        ".text": 0x8,
+        ".data": 0x8,
+        ".rodata": 0x8,
+        ".sdata": 0x8,
+        ".sbss": 0x4,
+        ".bss": 0x10,
+    },
 }
 
 SPECIFIC_ALIGNMENTS: dict[str, dict[str, int]] = {
@@ -67,7 +76,7 @@ spimdisasm.common.GlobalConfig.QUIET = True
 parser = argparse.ArgumentParser(description="Patches elf objects to bypass alignment restrictions of other tools")
 
 parser.add_argument("elf_path")
-parser.add_argument("mode", choices=["gas"])
+parser.add_argument("mode", choices=["gas", "gas_game"])
 parser.add_argument("--section-align", nargs="+")
 
 args = parser.parse_args()

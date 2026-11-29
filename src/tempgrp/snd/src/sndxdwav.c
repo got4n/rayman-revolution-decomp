@@ -125,7 +125,7 @@ void SND_fn_vSetParamBufferSxdWave(void* buffer, _SoundParam* param3D)
 void SND_fn_vDeleteBufferSxdWave(s32 a0)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/sndxdwav.c", 0xDD);
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/sndxdwav.c", 0xDD);
     SND_fn_vDeleteBufferSample(a0);
     SND_fn_vQuitCriticalSectionThreadSnd();
 }

@@ -4302,7 +4302,11 @@ void JFFTXT_vDrawString(_JFFTXT_* rec)
             x += (f32) (s32) ((f32) rec->advance * 0.6f);
             count++;
         } else {
+#ifdef VERSION_JPN
+            glyphIdx = c;
+#else
             glyphIdx = c < 0xA1 ? c : c - 0x20;
+#endif
             alt = num < 0x320;
             glyphIdx -= 0x20;
             if (!alt) {
@@ -4327,6 +4331,8 @@ void JFFTXT_vDrawString(_JFFTXT_* rec)
                     }
                 }
                 top = y;
+#ifndef VERSION_JPN
+                /* punctuation sits lower (or higher) in the cell */
                 if (c == 0x2E) {
                     top += (f32) (rec->cellHeight >> 2);
                 } else if (c == 0x2C) {
@@ -4334,6 +4340,7 @@ void JFFTXT_vDrawString(_JFFTXT_* rec)
                 } else if (c == 0x27) {
                     top -= (f32) (rec->cellHeight >> 2);
                 }
+#endif
                 inv_GLI_ucTextGradientRed = color >> 16;
                 inv_GLI_ucTextGradientGreen = color >> 8;
                 inv_GLI_ucTextGradientBlue = color;
@@ -4345,7 +4352,11 @@ void JFFTXT_vDrawString(_JFFTXT_* rec)
             count++;
         }
         i++;
+#ifdef VERSION_JPN
+        c = str[i];
+#else
         c = inv_toupper(str[i]);
+#endif
     } while (c != 0);
 }
 

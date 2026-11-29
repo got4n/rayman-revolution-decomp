@@ -3,7 +3,11 @@
 #include "ps2/libc.h"
 #include "snd/snd.h"
 
+#ifdef VERSION_PAL
+#define SND_PSX_MEMORY_BLOCK_COUNT 256
+#else
 #define SND_PSX_MEMORY_BLOCK_COUNT 512
+#endif
 #define SND_PSX_MEMORY_IOP 0
 #define SND_PSX_MEMORY_EE 2
 
@@ -60,9 +64,13 @@ void fn_vDestruct_sndpsxmem(SndPsxMemory* memory)
         }
     }
     memory->initialized = 0;
+#ifndef VERSION_PAL
     inv_SND_ulIopBlockCount = memory->count;
+#endif
 }
 
+#ifndef VERSION_PAL
+/* Not in the PAL build. */
 void func_00169D40(SndPsxMemory* memory)
 {
     SndPsxMemoryBlock* end = &memory->blocks[SND_PSX_MEMORY_BLOCK_COUNT];
@@ -90,6 +98,7 @@ void func_00169DC0(SndPsxMemory* memory)
 {
     func_00163100();
 }
+#endif
 
 void* fn_pvMalloc_sndpsxmem(SndPsxMemory* memory, s32 kind, s32 size)
 {
@@ -131,11 +140,13 @@ void* fn_pvMalloc_sndpsxmem(SndPsxMemory* memory, s32 kind, s32 size)
         }
     }
 
+#ifndef VERSION_PAL
     count = memory->count;
     inv_SND_ulIopBlockCount = count;
     if (count > 200) {
         printf("c trop!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
     }
+#endif
     return result;
 }
 
@@ -207,7 +218,9 @@ s32 fn_iFree_sndpsxmem(SndPsxMemory* memory, void* data)
         block->size = 0;
         block->data = NULL;
     }
+#ifndef VERSION_PAL
     inv_SND_ulIopBlockCount = memory->count;
+#endif
     return -1;
 }
 

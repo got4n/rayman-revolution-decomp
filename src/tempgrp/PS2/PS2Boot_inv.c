@@ -13,6 +13,13 @@
 #include "VIG/VIG.h"
 #include "ps2/PS2.h"
 
+/* IOP replacement image the boot code reboots the IOP with. */
+#ifdef VERSION_JPN
+#define PS2_IOP_IMAGE "IOPRP213.IMG"
+#else
+#define PS2_IOP_IMAGE "IOPRP205.IMG"
+#endif
+
 typedef struct GifPacket {
     u128* current;
     u128* base;
@@ -151,7 +158,7 @@ s32 PS2_fn_lInit(void)
     sceSifInitRpc(0);
     sceCdMmode(2);
     sceCdDiskReady(0);
-    while (sceSifRebootIop("cdrom0:\\MODS\\IOPRP205.IMG;1") == 0) {
+    while (sceSifRebootIop("cdrom0:\\MODS\\" PS2_IOP_IMAGE ";1") == 0) {
     }
     while (sceSifSyncIop() == 0) {
     }
@@ -161,6 +168,14 @@ s32 PS2_fn_lInit(void)
     sceCdMmode(2);
     sceFsReset();
     sceCdDiskReady(0);
+#ifdef VERSION_JPN
+    return 1;
+}
+
+/* The Japanese build boots the IOP first and initialises the rest later. */
+s32 PS2_fn_lInitLibraries(void)
+{
+#endif
     srand(0);
     inv_RW3_fn_vInitDefaultHeap(0x7C0419);
     inv_RW3_fn_vCreateWorldHeap(0x59999);
@@ -180,7 +195,9 @@ s32 PS2_fn_lInit(void)
     inv_PS2_fn_bLoadIopModuleFromDisc("padman", NULL);
     inv_PS2_fn_bLoadIopModuleFromDisc("mcman", NULL);
     inv_PS2_fn_bLoadIopModuleFromDisc("mcserv", NULL);
+#ifndef VERSION_JPN
     inv_PS2_fn_bLoadIopModuleFromDisc("libsd", NULL);
+#endif
     inv_PS2_fn_bLoadIopModuleFromDisc("ubisound", NULL);
 
     if (SVG_fn_s32Init() != 1) {

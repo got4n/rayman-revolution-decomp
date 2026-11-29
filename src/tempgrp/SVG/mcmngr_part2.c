@@ -182,10 +182,22 @@ wait:
     if (info0 != 2)
         return 0;
     if (status >= -9) {
+#ifdef VERSION_JPN
+        /* -2/-1: another card was put in since the last query */
+        if (status == -2) {
+            inv_SVG_bCardChanged = 1;
+            return 3;
+        }
+        if (status == -1) {
+            inv_SVG_bCardChanged = 1;
+            return 2;
+        }
+#else
         if (status == -2)
             return 3;
         if (status == -1)
             return 2;
+#endif
         if (status == 0) {
             inv_SVG_bDirectoryValid = saved;
             if (info2 != 0)

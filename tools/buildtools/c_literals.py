@@ -6,11 +6,11 @@ import re
 import struct
 from pathlib import Path
 
-from c_rodata import retail_data, FILE_DELTA
+from c_rodata import retail_data, FILE_DELTA, VERSION, SYMBOL_ADDRS, _SECTIONS
 from elf_match import load_symbol_addresses, symbol_address
 
-REGISTRY = 'config/revo.c_literals.json'
-START, END = 0x392700, 0x393200
+REGISTRY = VERSION.config('c_literals.json')
+START, END = _SECTIONS['.lit4'][0], _SECTIONS['.sdata'][0]
 
 
 def registrations(root):
@@ -59,7 +59,7 @@ def retained_layout(root, splits, linked):
         text = '.section .lit4, "a"\n.balign 1\n'
         if not sources:
             text += '\n'.join(symbols) + '\n'
-        text += f'.incbin "iso/SLUS_201.38", {cursor - FILE_DELTA}, {end - cursor}\n'
+        text += f'.incbin "{VERSION.iso}", {cursor - FILE_DELTA}, {end - cursor}\n'
         if not path.is_file() or path.read_text() != text:
             path.write_text(text)
         source = path.relative_to(root).as_posix()
@@ -90,7 +90,7 @@ def verified_view(root, row, retail, built):
         raise ValueError('compiled float literals differ from retail bytes')
     if built.relocations_by_section.get(index):
         raise ValueError('float literals must contain no relocations')
-    addresses = load_symbol_addresses(root / 'config/revo.symbol_addrs.txt')
+    addresses = load_symbol_addresses(root / SYMBOL_ADDRS)
     literal_asm = root / 'asm/data/main/lit4.rodata.s'
     pending = None
     if literal_asm.is_file():

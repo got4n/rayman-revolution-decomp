@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "comment": "JPN-only C rodata ranges, merged into revo.c_rodata.json by tools/port_version.py. 'replaces' drops the range ported from USA for that unit and section. 'remove' only drops it.",
+  "ranges": [
+    {
+      "tu": "main/sound3d",
+      "comment": "the JPN source path is 10 bytes shorter",
+      "replaces": true,
+      "start": "0x00390390",
+      "size": 308,
+      "compiled_size": 305
+    },
+    {
+      "tu": "main/GamSave",
+      "comment": "JPN adds the \"NONAME\", \"NOCOMM\" and \"\" literals; \"%08u\" became \"%028u\"",
+      "section": ".sdata",
+      "kind": "strings",
+      "replaces": true,
+      "start": "0x00398DE8",
+      "size": 40,
+      "compiled_size": 38
+    },
+    {
+      "tu": "main/PS2Boot_inv",
+      "comment": "no \"libsd\" in the Japanese build",
+      "section": ".sdata",
+      "kind": "strings",
+      "replaces": true,
+      "start": "0x00398D78",
+      "size": 40,
+      "compiled_size": 39
+    },
+    {
+      "tu": "main/PS2Boot_inv",
+      "comment": "IOPRP213.IMG instead of IOPRP205.IMG",
+      "section": ".rodata",
+      "kind": "strings",
+      "replaces": true,
+      "start": "0x0038F730",
+      "size": 84,
+      "compiled_size": 81
+    },
+    {
+      "tu": "main/sndxdwav",
+      "comment": "the JPN source path is 10 bytes shorter",
+      "replaces": true,
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00390360",
+      "size": 48,
+      "compiled_size": 48
+    },
+    {
+      "tu": "main/mcmngr",
+      "comment": "\"%-11s #%3d\" instead of \"%-11s %3d%%\"",
+      "replaces": true,
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038F6A0",
+      "size": 144,
+      "compiled_size": 142
+    },
+    {
+      "tu": "main/FMN_SCE_CD",
+      "comment": "no trace strings in the Japanese build: only \"\\\\GAME\\\\%s\" is left",
+      "replaces": true,
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00396060",
+      "size": 12,
+      "compiled_size": 9
+    },
+    {
+      "tu": "main/Vignette",
+      "comment": "the Japanese logo fades",
+      "replaces": true,
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FF60",
+      "size": 12,
+      "compiled_size": 9
+    },
+    {
+      "tu": "main/Vignette",
+      "comment": "the Japanese logo fades",
+      "replaces": true,
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398FA8",
+      "size": 12,
+      "compiled_size": 11
+    },
+    {
+      "tu": "main/Engine_part2",
+      "comment": "the logo movie and the memory card screens",
+      "replaces": true,
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038E100",
+      "size": 124,
+      "compiled_size": 123
+    },
+    {
+      "tu": "main/Engine_part2",
+      "comment": "the memory card screens",
+      "replaces": true,
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398998",
+      "size": 40,
+      "compiled_size": 40
+    },
+    {
+      "tu": "main/sndeetrans",
+      "comment": "the JPN source path is 10 bytes shorter",
+      "replaces": true,
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x003905C8",
+      "size": 60,
+      "compiled_size": 59
+    },
+    {
+      "tu": "main/VID_Logo_inv",
+      "comment": "the boot movie player's strings and constants",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038EF00",
+      "size": 1788,
+      "compiled_size": 1788
+    },
+    {
+      "tu": "main/VID_Logo_inv",
+      "comment": "the boot movie player's small data",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398C60",
+      "size": 184,
+      "compiled_size": 184
+    }
+  ]
+}

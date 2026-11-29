@@ -1,0 +1,54 @@
+{
+  "comment": "auto_asm: C units with changed or extra code are built from the retail assembly until their C matches. asm_units: more of them, by hand. c_units: units whose VERSION_JPN C is written, built from C again. symbols: data only this version has, name -> address. extra_splits: units only this version has.",
+  "auto_asm": true,
+  "asm_units": [],
+  "c_units": [
+    "tempgrp/GAM/TTrouble/P5/GamSave",
+    "tempgrp/GAM/TTrouble/P5/GamOpt",
+    "tempgrp/AI/AIGame/Cond",
+    "tempgrp/GliGlou/Drivers/RW3/Src/rw3_ato_inv",
+    "tempgrp/FMN/ubi/ubi_directory_inv",
+    "tempgrp/PS2/PS2Boot_inv",
+    "tempgrp/snd/src/sndxdwav",
+    "tempgrp/SVG/mcmngr_part2",
+    "tempgrp/snd/src/sndxdapm",
+    "tempgrp/snd/src/sndplay",
+    "tempgrp/FMN/FMN",
+    "tempgrp/GAM/PlayAnim/playnode_inv",
+    "tempgrp/GliGlou/Drivers/RW3/Src/rw3_rwr_inv",
+    "tempgrp/PS2/SNAReloc_inv",
+    "tempgrp/GAM/Initeng",
+    "tempgrp/PS2/VID_Play_inv",
+    "tempgrp/PS2/VID_Draw_inv",
+    "tempgrp/SVG/mcmngr",
+    "tempgrp/GAM/TextFrmt",
+    "tempgrp/FMN/FMN_SCE_CD",
+    "tempgrp/Ago/AGO",
+    "tempgrp/VIG/Vignette",
+    "tempgrp/GAM/Engine_part2",
+    "tempgrp/MEC/MECTools_part2"
+  ],
+  "symbols": {
+    "inv_SVG_bCardChanged": "0x00398D42",
+    "inv_SAV_fn_bWasCardChanged": "0x00148948",
+    "PS2_fn_lInitLibraries": "0x00144BE0",
+    "inv_SND_fn_vStopAllSnd": "0x0015D450",
+    "inv_SVG_fn_lGetFreeSaveNumber": "0x00144430",
+    "inv_VIG_bUbisoftLogoFade": "0x00398FA0",
+    "inv_GAM_bCheckMemoryCard": "0x003989C0",
+    "inv_GAM_a_ucMcDirEntry": "0x0039A340",
+    "inv_GAM_fn_bWaitConfirm": "0x00100478",
+    "inv_GAM_fn_lChooseYesNo": "0x001004C0",
+    "inv_GAM_fn_bHasSaveDirectory": "0x00100548",
+    "inv_GAM_fn_lGetMemoryCardState": "0x001005B0",
+    "inv_GAM_fn_vCheckMemoryCard": "0x00100628"
+  },
+  "extra_splits": [
+    {
+      "address": "0x0013B9F8",
+      "type": "c",
+      "name": "tempgrp/PS2/VID_Logo_inv",
+      "comment": "Japanese only: the boot logo movie player"
+    }
+  ]
+}

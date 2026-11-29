@@ -1,21 +1,21 @@
-name: Rayman Revolution (NTSC-U)
-sha1: 33618569b7a1aa23300e9d1139510220189b3abe
+name: Rayman Revolution (NTSC-K)
+sha1: e31d25ed16863a6f0d213a0677b6299242373b3d
 
 options:
-    basename: SLUS_201.38
-    target_path: iso/SLUS_201.38
-    base_path: ..
+    basename: SLPM_675.19
+    target_path: iso/SLPM_675.19
+    base_path: ../..
 
     asm_path: asm
     src_path: src
     build_path: build
 
-    ld_script_path: build/SLUS_201.38.splat.ld
+    ld_script_path: build/SLPM_675.19.splat.ld
 
-    symbol_addrs_path: config/revo.symbol_addrs.txt
-    reloc_addrs_path: config/revo.reloc_addrs.txt
-    undefined_funcs_auto_path: config/revo.undefined_funcs_auto.txt
-    undefined_syms_auto_path:  config/revo.undefined_syms_auto.txt
+    symbol_addrs_path: config/kor/revo.symbol_addrs.txt
+    reloc_addrs_path: config/kor/revo.reloc_addrs.txt
+    undefined_funcs_auto_path: config/kor/revo.undefined_funcs_auto.txt
+    undefined_syms_auto_path:  config/kor/revo.undefined_syms_auto.txt
 
     compiler: EEGCC
     platform: ps2
@@ -213,6 +213,7 @@ segments:
         - [0x067570, c, tempgrp/snd/src/psx2/ee/sndeetrans]
         - [0x0680F8, c, tempgrp/snd/src/psx2/ee/sndeewav]
         - [0x068408, c, tempgrp/snd/src/sndxdapm]
+        - [0x068A38, c, tempgrp/snd/src/sndsampleadpcm_inv]
         - [0x069080, c, tempgrp/snd/src/sndadpcmenv_inv]
         - [0x0692C8, c, tempgrp/snd/src/sndadpcmmngr_inv]
         - [0x069C38, c, tempgrp/snd/src/psx2/ee/sndeebackdata]

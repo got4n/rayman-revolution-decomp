@@ -17,18 +17,35 @@ typedef struct SaveSlotInfo {
     u32 gameDuration;
     s32 modificationTime;
     u16 slotIndex;
+#ifdef VERSION_JPN
+    u16 number; /* save number shown on the icon ("#  3") */
+#endif
     u8 valid;
     char playerName[7];
+#ifdef VERSION_JPN
+    char name[9];
+#else
     char name[10];
+#endif
     char comment[12];
 } SaveSlotInfo;
+
+#ifdef VERSION_JPN
+typedef struct SaveSlotInfoBytes {
+    u8 bytes[sizeof(SaveSlotInfo)];
+} SaveSlotInfoBytes;
+#endif
 
 typedef struct SaveSlot {
     struct SaveSlot* next;
     u8 unk04[0x3C];
     SaveSlotInfo info;
     s16 id;
+#ifdef VERSION_JPN
+    u8 unk6E[0x12]; /* same 0x80 bytes in all */
+#else
     u8 unk6A[0x16];
+#endif
 } __attribute__((aligned(8))) SaveSlot;
 
 typedef struct SaveRecordEntry {
@@ -86,6 +103,10 @@ extern void SVG_fn_vAsciiToSJIS(u8* sjis, u16 length, char* ascii);
 extern s32 inv_SVG_fn_lGetModificationTimeInSeconds(sceMcTblGetDir* times);
 
 extern u8 inv_SVG_bDirectoryValid;
+#ifdef VERSION_JPN
+/* Set by SVG_fn_s32Query when the card in the slot was swapped. */
+extern u8 inv_SVG_bCardChanged;
+#endif
 extern u8 gs_bSceMcOpIsSuccessful;
 
 #endif

@@ -207,8 +207,10 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def self_test() -> int:
-    retail = ROOT / "iso" / "SLUS_201.38"
-    rom = ROOT / "build" / "SLUS_201.38.rom"
+    from revo_version import active
+    version = active()
+    retail = ROOT / version.iso
+    rom = ROOT / "build" / f"{version.basename}.rom"
     if not retail.is_file() or not rom.is_file():
         print("check_sha1 self-test: non vérifié (iso or ROM missing)")
         return 0
@@ -229,7 +231,7 @@ def self_test() -> int:
         bad = Path(tmp) / "bad.rom"
         bad.write_bytes(bytes(flipped))
         code = main([
-            "config/revo.checksum.sha1",
+            version.config("checksum.sha1"),
             str(bad),
             str(marker),
         ])

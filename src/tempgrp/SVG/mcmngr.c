@@ -53,8 +53,17 @@ typedef struct SaveDescription {
     char playerName[0x20];
     u32 gameDuration;
     u16 completion;
+#ifdef VERSION_JPN
+    u16 number;
+#else
     u8 unk46[2];
+#endif
 } __attribute__((packed)) SaveDescription;
+
+#ifdef VERSION_JPN
+s32 inv_SVG_fn_lGetFreeSaveNumber(void);
+void qsort(void* base, u32 count, u32 size, s32 (*compare)(const void*, const void*));
+#endif
 
 extern u64 inv_SVG_a_xIconLightDir[6];
 extern u64 inv_SVG_a_xIconLightColor[6];
@@ -109,7 +118,13 @@ s32 SVG_fn_s32CreateIconFilesForSave(s32 _iPort, s32 _iSlot, char* _szSonyCompli
     memset(&description, 0, sizeof(description));
 
     __builtin_memcpy(icon, "PS2D", 5);
+#ifdef VERSION_JPN
+    /* the icon shows a save number instead of the completion */
+    description.number = inv_SVG_fn_lGetFreeSaveNumber();
+    sprintf(title, "%-11s #%3d", "Rayman-Rev.", description.number);
+#else
     sprintf(title, "%-11s %3d%%", "Rayman-Rev.", completion);
+#endif
     SVG_fn_vAsciiToSJIS(icon->TitleName, 0x10, title);
     sprintf(time, "%d:%02d:%02d", gameDuration / 3600, gameDuration / 60 % 60, gameDuration % 60);
     sprintf(title, "%-6s %9s", _szTitleName, time);
@@ -431,6 +446,40 @@ u32 SVG_fn_u32SaveGame(s32 port, s32 slot, char* directory, char* playerName, ch
     return inv_SVG_fn_lGetModificationTimeInSeconds(entry);
 }
 
+#ifdef VERSION_JPN
+#define SAVE_NUMBER_COUNT 100
+
+static s32 inv_SVG_fn_lCompareSaveNumbers(const void* a, const void* b)
+{
+    return *(u16*) a - *(u16*) b;
+}
+
+/* The lowest save number no save on the card uses. */
+s32 inv_SVG_fn_lGetFreeSaveNumber(void)
+{
+    u16 numbers[SAVE_NUMBER_COUNT];
+    SaveSlot* slot;
+    u16 i;
+
+    i = 1;
+    slot = inv_SAV_p_stDirectorySlots;
+    memset(numbers, 9, sizeof(numbers));
+    numbers[0] = 0;
+    while (slot != NULL && i < SAVE_NUMBER_COUNT) {
+        numbers[i] = slot->info.number;
+        slot = slot->next;
+        i++;
+    }
+    qsort(numbers, i, sizeof(u16), inv_SVG_fn_lCompareSaveNumbers);
+    for (i = 0; i < SAVE_NUMBER_COUNT - 1; i++) {
+        if (numbers[i + 1] - numbers[i] >= 2) {
+            return numbers[i] + 1;
+        }
+    }
+    return 1;
+}
+#endif
+
 char* inv_SVG_fn_szGetSaveNameSuffix(char* name)
 {
     return name + 0xC;
@@ -457,7 +506,7 @@ SaveSlot* inv_SVG_fn_p_stScanAndLoadSaveDirectory(void)
         entries = ALIGNED_STACK_BUFFER(0x63 * sizeof(sceMcTblGetDir));
         gs_bSceMcOpIsSuccessful = 0;
         while (tries != 0) {
-            gs_bSceMcOpIsSuccessful = sceMcGetDir(0, 0, "BASLUS-20138*", 0, 0x63, entries) == 0;
+            gs_bSceMcOpIsSuccessful = sceMcGetDir(0, 0, REVO_PRODUCT_DIRECTORY "*", 0, 0x63, entries) == 0;
             if (gs_bSceMcOpIsSuccessful) {
                 break;
             }
@@ -479,15 +528,20 @@ SaveSlot* inv_SVG_fn_p_stScanAndLoadSaveDirectory(void)
                         continue;
                     }
                     slot = inv_SAV_fn_p_stAllocateSaveSlot(id++, inv_SVG_fn_szGetSaveNameSuffix(name));
+#ifndef VERSION_PAL
                     if (slot == NULL) {
                         continue;
                     }
+#endif
                     slot->info.valid = loaded;
                     slot->info.modificationTime = inv_SVG_fn_lGetModificationTimeInSeconds(&entries[i]);
                     strcpy(slot->info.comment, description.comment);
                     strcpy(slot->info.playerName, description.playerName);
                     slot->info.slotIndex = description.completion;
                     slot->info.gameDuration = description.gameDuration;
+#ifdef VERSION_JPN
+                    slot->info.number = description.number;
+#endif
                     list = inv_SAV_fn_p_stInsertSlotSortedByDate(list, slot);
                 }
             }

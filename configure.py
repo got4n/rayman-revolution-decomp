@@ -41,19 +41,34 @@ TOOLS_DIR = ROOT / "tools"
 BUILDTOOLS_DIR = TOOLS_DIR / "buildtools"
 
 sys.path.insert(0, str(BUILDTOOLS_DIR))
+import revo_version
+
+
+def _requested_version() -> revo_version.Version:
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--version", choices=sorted(revo_version.VERSIONS))
+    known, _ = pre.parse_known_args()
+    if known.version:
+        os.environ["REVO_VERSION"] = known.version
+    return revo_version.active()
+
+
+# Before the tools below: they read the active version when imported.
+VERSION = _requested_version()
+
 import objdiff_config
 from asm_includes import included_asm_files
 from c_rodata import retained_layout
 from c_literals import retained_layout as literal_layout
-
-REVO_YAML_FILE = "config/revo.yaml"
-REVO_BASENAME  = "SLUS_201.38"
+REVO_YAML_FILE = VERSION.yaml
+REVO_BASENAME  = VERSION.basename
 REVO_LD_PATH   = f"{REVO_BASENAME}.ld"
 REVO_ROM_PATH  = f"build/{REVO_BASENAME}.rom"
 REVO_MAP_PATH  = f"build/{REVO_BASENAME}.map"
 REVO_ELF_PATH  = f"build/{REVO_BASENAME}.elf"
-REVO_SHA1_PATH = "config/revo.checksum.sha1"
-REVO_SLINKY_PATH = "config/revo.slinky.yaml"
+REVO_SHA1_PATH = VERSION.config("checksum.sha1")
+REVO_SLINKY_PATH = VERSION.config("slinky.yaml")
+REVO_UNDEFINED_SYMS = VERSION.config("undefined_syms.txt")
 
 OBJDIFF_JSON = "objdiff.json"
 OBJDIFF_EXPECTED = "expected/build/asm"
@@ -130,7 +145,7 @@ def _ee_gcc() -> str:
 
 EE_GCC = _ee_gcc()
 
-EE_COMMON_INCLUDES = "-Iinclude -Isrc"
+EE_COMMON_INCLUDES = f"-Iinclude -Isrc -D{VERSION.macro}"
 
 EE_COMPILER_FLAGS = "-O2 -G8 -fno-strict-aliasing -g -Wa,-Iinclude"
 
@@ -258,6 +273,8 @@ LIBRARY_SCOPES = {
     "sdk": ("external_asm", "sony_ps2_sdk"),
     "gcc": ("external_asm", "gcc_newlib_runtime"),
     "rwsdk": ("middleware", "renderware"),
+    # game code a version still takes from the retail assembly
+    "tempgrp": ("unresolved", ""),
 }
 
 
@@ -341,6 +358,8 @@ def emit_retail_asm_for_linked_c(linker_entries: List[LinkerEntry], splits: List
 
 
 def write_slinky_config(splits: List[dict]) -> None:
+    sections = VERSION.sections()
+    vram = lambda name: f"0x{sections[name][0]:08X}"
     lines = [
         "settings:",
         "  base_path: build",
@@ -375,41 +394,41 @@ def write_slinky_config(splits: List[dict]) -> None:
     literal_paths, _ = literal_layout(ROOT, splits, linked)
     lines += [
         "  - name: vutext",
-        "    fixed_vram: 0x0022EAA0",
+        f"    fixed_vram: {vram('.vutext')}",
         "    alloc_sections: [.data]",
         "    files:",
         "      - { path: asm/data/main/vutext.s.o }",
         "  - name: data",
-        "    fixed_vram: 0x00252380",
+        f"    fixed_vram: {vram('.data')}",
         "    alloc_sections: [.data]",
         "    files:",
         "      - { path: asm/data/main/data.data.s.o }",
         "      - { path: asm/data/main/vudata.data.s.o }",
         "  - name: rodata",
-        "    fixed_vram: 0x00388D80",
+        f"    fixed_vram: {vram('.rodata')}",
         "    alloc_sections: [.rodata]",
         *(["    subalign: 4"] if rodata_paths != ['asm/data/main/rodata.rodata.s.o'] else []),
         "    files:",
         *[f"      - {{ path: {path} }}" for path in rodata_paths],
         "      - { path: asm/data/main/gcc_except_table.rodata.s.o }",
         *(["      - { path: asm/data/main/lit4.rodata.s.o }"] if not literal_paths else [
-            "  - name: literals", "    fixed_vram: 0x00392700",
+            "  - name: literals", f"    fixed_vram: {vram('.lit4')}",
             "    alloc_sections: [.lit4]", "    subalign: 4", "    files:",
             *[f"      - {{ path: {path} }}" for path in literal_paths],
         ]),
         "  - name: sdata",
-        "    fixed_vram: 0x00393200",
+        f"    fixed_vram: {vram('.sdata')}",
         "    alloc_sections: [.data, .sdata]",
         *(["    subalign: 4"] if sdata_paths != ['asm/data/main/sdata.data.s.o'] else []),
         "    files:",
         *[f"      - {{ path: {path} }}" for path in sdata_paths],
         "  - name: sbss",
-        "    fixed_vram: 0x00393F00",
+        f"    fixed_vram: {vram('.sbss')}",
         "    alloc_sections: [.sbss]",
         "    files:",
         "      - { path: asm/data/main/sbss.sbss.s.o }",
         "  - name: bss",
-        "    fixed_vram: 0x00394100",
+        f"    fixed_vram: {vram('.bss')}",
         "    alloc_sections: [.bss]",
         "    files:",
         "      - { path: asm/data/main/bss.bss.s.o }",
@@ -459,7 +478,8 @@ def compilation_headers(source: str) -> List[str]:
     if source.endswith((".c", ".cpp")):
         dependencies.update(("tools/buildtools/ee_cc.py",
                              "tools/buildtools/c_compilation_partitions.py",
-                             "config/revo.c_compilation_partitions.json"))
+                             "config/revo.c_compilation_partitions.json",
+                             "tools/buildtools/revo_version.py"))
     return sorted(dependencies)
 
 
@@ -467,7 +487,7 @@ def build_stuff(linker_entries: List[LinkerEntry]):
     built_objects: Set[Path] = set()
     ninja = ninja_syntax.Writer(open(str(ROOT / "build.ninja"), "w"), width=9999)
     slinky_args = "--omit-version-comment"
-    common_ld_args = f"-EL -G 0 --defsym _gp=0x39A6F0 -Map $mapfile -T $in -o $out -T config/revo.undefined_syms.txt"
+    common_ld_args = f"-EL -G 0 --defsym _gp=0x{VERSION.gp:X} -Map $mapfile -T $in -o $out -T {REVO_UNDEFINED_SYMS}"
 
     ninja.rule(
         "ee_as",
@@ -475,6 +495,17 @@ def build_stuff(linker_entries: List[LinkerEntry]):
         command=(
             _posix(f"cpp {EE_COMMON_INCLUDES} $in -o - | {CROSS}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude -o $out")
             + " --then tools/buildtools/elf_patcher.py $out gas"
+        ),
+    )
+
+    # game code a version takes from the retail assembly: aligned like the
+    # C objects it stands in for
+    ninja.rule(
+        "ee_as_game",
+        description="ee_as $in",
+        command=(
+            _posix(f"cpp {EE_COMMON_INCLUDES} $in -o - | {CROSS}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude -o $out")
+            + " --then tools/buildtools/elf_patcher.py $out gas_game"
         ),
     )
 
@@ -527,7 +558,8 @@ def build_stuff(linker_entries: List[LinkerEntry]):
             seg, splat.segtypes.common.data.CommonSegData
         ):
             object_paths.add(object_path)
-            ninja.build(object_strs, "ee_as", src_strs, implicit=compilation_headers(src_strs[0]))
+            rule = "ee_as_game" if src_strs[0].startswith("asm/tempgrp/") else "ee_as"
+            ninja.build(object_strs, rule, src_strs, implicit=compilation_headers(src_strs[0]))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             object_paths.add(object_path)
             asm_inputs = included_asm_files(ROOT, ROOT / src_strs[0])
@@ -549,9 +581,9 @@ def build_stuff(linker_entries: List[LinkerEntry]):
     _, literal_sources = literal_layout(ROOT, load_tu_splits(), linked_c_objects())
     for source in [*rodata_sources, *sdata_sources, *literal_sources]:
         output = "build/" + source + ".o"
-        ninja.build(output, "ee_as", source, implicit=["iso/" + REVO_BASENAME])
+        ninja.build(output, "ee_as", source, implicit=[VERSION.iso])
         object_paths.add(output)
-    ninja.build(REVO_LD_PATH, "slink", "config/revo.slinky.yaml")
+    ninja.build(REVO_LD_PATH, "slink", REVO_SLINKY_PATH)
 
     ninja.build(
         REVO_ELF_PATH,
@@ -574,7 +606,7 @@ def build_stuff(linker_entries: List[LinkerEntry]):
         [
             REVO_SHA1_PATH,
             REVO_ROM_PATH,
-            "iso/SLUS_201.38",
+            VERSION.iso,
             "tools/buildtools/check_sha1.py",
         ],
         variables={"checksum": REVO_SHA1_PATH, "rom": REVO_ROM_PATH},
@@ -707,6 +739,12 @@ if __name__ == "__main__":
         help="Skip the build environment check",
         action="store_true",
     )
+    parser.add_argument(
+        "--version",
+        choices=sorted(revo_version.VERSIONS),
+        default=VERSION.name,
+        help="Retail executable to build (default: the last configured one, else usa)",
+    )
     args = parser.parse_args()
 
     if args.check or not args.no_env_check:
@@ -723,6 +761,10 @@ if __name__ == "__main__":
 
     if not args.noclean:
         clean()
+
+    revo_version.VERSION_FILE.parent.mkdir(parents=True, exist_ok=True)
+    revo_version.VERSION_FILE.write_text(VERSION.name + "\n", encoding="utf-8")
+    print(f"Configuring Rayman Revolution {VERSION.region} ({VERSION.basename})")
 
     if args.cleansrc:
         shutil.rmtree("src", ignore_errors=True)

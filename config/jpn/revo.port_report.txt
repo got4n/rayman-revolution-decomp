@@ -1,0 +1,442 @@
+USA -> NTSC-J (SLPS_250.29) port report
+functions: 5651, same code: 5569 (1425 byte-identical), changed: 82
+gp: 0x39A6F0 -> 0x39FE70
+data addresses seen in code: 2827
+
+## Changed functions (USA address, size, name, target address)
+0x00100008    164 start -> 0x00100008    176
+0x001002A0    188 func_001002A0 -> 0x001002A8    208
+0x00100460    708 fn_vChooseTheGoodInit -> 0x00100818    680
+0x001022E8    608 fn_vFirstInitEngine -> 0x00102680    576
+0x00104B00    860 TFMT_pszReadNextChar -> 0x00104E78    816
+0x00104FC8   1400 TFMT_pszReadNextChar2 -> 0x00105310   1312
+0x00105A70    676 TFMT_wPositionModulesAccordingToText -> 0x00105D60    616
+0x00105D18    452 TFMT_wPositionModulesAccordingToText2 -> 0x00105FC8    400
+0x00111158    148 inv_SAV_fn_bProcessCurrentSaveRequest -> 0x001113D0    128
+0x00111228    208 inv_SAV_fn_bSelectOrReplaceSlot -> 0x00111488    232
+0x00111420     52 inv_SAV_fn_bCreateNewGameSave -> 0x00111698     56
+0x0013FFD0    300 SVG_fn_s32Query -> 0x001433C8    320
+0x00140340   1280 SVG_fn_s32CreateIconFilesForSave -> 0x00143748   1288
+0x00141018    560 inv_SVG_fn_p_stScanAndLoadSaveDirectory -> 0x00144518    568
+0x00141620    444 PS2_fn_lInit -> 0x00144B28    456
+0x00145080     20 inv_SAV_fn_szGetSlotPlayerName -> 0x00148590     24
+0x001450B0     20 inv_SAV_fn_szGetSlotComment -> 0x001485C0     24
+0x001451A0     84 inv_SAV_fn_bSaveCurrentGame -> 0x001486B0    120
+0x00145470     40 inv_SAV_fn_lCanSaveGame -> absent     64
+0x00145498     60 inv_SAV_fn_lIsUnformattedDeviceReady -> 0x001489B0     64
+0x00145618    268 inv_fn_bSaveGameToSlot -> 0x00148B30    392
+0x00145728    156 inv_fn_bSaveGameWithSlotCheck -> 0x00148CB8     88
+0x0014D7D8     92 RW3_fn_vCreateAllRWObjectLEVEL -> 0x00150D20    104
+0x00153428    292 inv_VIG_fn_vDisplayStartupImage -> 0x00156978   1096
+0x0015F810     16 SND_fn_vCopySoundParam -> 0x0015CC00     24
+0x0015F820      8 func_0015F820 -> unknown      ?
+0x001655D0     28 SND_fn_bSetResourceStaticVolumeSxdWave -> 0x001631E8     32
+0x0016FAC0     68 func_0016FAC0 -> 0x00173378     72
+0x0016FB08     56 func_0016FB08 -> unknown      ?
+0x0016FB40     36 func_0016FB40 -> unknown      ?
+0x0016FB68      8 func_0016FB68 -> unknown      ?
+0x001C1210     96 VSync2 -> 0x001C4DA0     96
+0x001C13A8    168 sbrk -> 0x001C4F38    176
+0x001C3C38    420 sceOpen -> 0x001C7B30    448
+0x001C4450    680 func_001C4450 -> 0x001C8360    576
+0x001C53C8    256 sceSifRebootIop -> 0x001C9270    256
+0x001C54C8    172 topThread -> unknown      ?
+0x001C5578    200 InitThread -> unknown      ?
+0x001C5640    120 iWakeupThread -> unknown      ?
+0x001C56B8     96 iRotateThreadReadyQueue -> unknown      ?
+0x001C5718    124 iSuspendThread -> unknown      ?
+0x001C7F30    132 _send_to_iop -> 0x001CBB14    292
+0x001C7FB8    308 scePadInit -> 0x001CBC38    320
+0x001C80F0    156 scePadInit2 -> 0x001CBD78    160
+0x001C8210    340 scePadPortOpen -> 0x001CBE98    512
+0x001C8368    116 scePadPortClose -> 0x001CC098    160
+0x001C8440     32 scePadGetFrameCount -> 0x001CC1AC     60
+0x001C8460     68 scePadRead -> 0x001CC1E8    128
+0x001C84A8     64 scePadGetState -> 0x001CC268    120
+0x001C8520     44 scePadSetReqState -> 0x001CC318    124
+0x001C8550     32 scePadGetReqState -> 0x001CC394     60
+0x001C85A8    240 scePadInfoAct -> 0x001CC41C    288
+0x001C8698    228 scePadInfoComb -> 0x001CC53C    288
+0x001C8780    264 scePadInfoMode -> 0x001CC65C    292
+0x001C8940    152 scePadSetActDirect -> 0x001CC838    184
+0x001C8AB0    108 scePadGetButtonMask -> 0x001CC9DC    164
+0x001C8BD0     44 scePadInfoPressMode -> 0x001CCB44     96
+0x001C8C00     28 scePadEnterPressMode -> 0x001CCBA4     88
+0x001C8C20     28 scePadExitPressMode -> 0x001CCBFC     68
+0x001C8E48    108 scePadChangeThreadPriority -> 0x001CCE48    104
+0x001CABF8    404 func_001CABF8 -> 0x001CEEE0    416
+0x001CB6C8    752 sceCdReadChain -> 0x001CF9B8    744
+0x001CB9B8    460 sceCdRead -> 0x001CFCA0    456
+0x001CBB88    328 sceCdReadIOPm -> 0x001CFE68    320
+0x001CBF60    228 sceCdSeek -> 0x001D0238    208
+0x001CC048    192 sceCdStandby -> 0x001D0308    176
+0x001CC108    196 sceCdStop -> 0x001D03B8    176
+0x001CC1D0    192 sceCdPause -> 0x001D0468    176
+0x001CC290    168 sceCdSync -> 0x001D0518    160
+0x001CC338    100 sceCdSyncS -> 0x001D05B8    112
+0x001DD188   1624 JFFTXT_vDrawString -> 0x001E25F8   1488
+0x00209668    156 func_00209668 -> 0x0020EA50    184
+0x00212F68    376 FMN_SCE_CD_Open -> 0x00218368    224
+0x002130E0    236 inv_FMN_fn_lLogCdError -> 0x00218448     32
+0x002131F0    220 inv_FMN_fn_lReadCdSectorRetry -> 0x00218488    200
+0x002132D0    232 gu_FMN_SCE_CD_ReadSectors -> 0x00218550    216
+0x00213690     68 inv_FMN_fn_lGetBigfileHandleSize -> 0x00218900     32
+0x002136D8    276 inv_FMN_fn_lLoadFileFromCdWithCallback -> 0x00218920    232
+0x00215668    472 func_00215668 -> 0x0021A880    432
+0x002158D0    436 inv_VID_fn_bPlayMovie -> 0x0021AAC0    464
+0x00215AD8    792 inv_VID_fn_vDrawVideoFrame -> 0x0021ACE0    624
+0x00217158    288 func_00217158 -> 0x0021C2B8    288
+
+## Must be fixed by hand: 0
+
+## C units built from the retail assembly: 0
+
+## Not placed (USA address kept): 34
+reloc rom:0x3388: target instruction is not a MIPS_HI16 one
+reloc rom:0x338C: target instruction is not a MIPS_HI16 one
+split, asm, sdk/libkernl/thread 0x001C54C8: inside changed function topThread, start unknown
+symbol InitThread 0x001C5578: inside changed function InitThread, start unknown
+symbol aCdReadProblemO 0x003905D8: collides with a proven symbol
+symbol aCdReadProblemP 0x00390648: collides with a proven symbol
+symbol aFmnSceCdOpenS 0x00390500: collides with a proven symbol
+symbol aHomePs2LastVer_1 0x0038AAC0: collides with a proven symbol
+symbol aPadman 0x00393530: collides with a proven symbol
+symbol aWhileLoadingSD 0x00390540: collides with a proven symbol
+symbol iRotateThreadReadyQueue 0x001C56B8: inside changed function iRotateThreadReadyQueue, start unknown
+symbol iSuspendThread 0x001C5718: inside changed function iSuspendThread, start unknown
+symbol iWakeupThread 0x001C5640: inside changed function iWakeupThread, start unknown
+symbol inv_SAV_fn_lCanSaveGame 0x00145470: inv_SAV_fn_lCanSaveGame is not in the target
+symbol topId 0x00378D0C: collides with a proven symbol
+symbol topThread 0x001C54C8: inside changed function topThread, start unknown
+symbol unk_393260 0x00393260: collides with a proven symbol
+undefined InitThread 0x001C5578: inside changed function InitThread, start unknown
+undefined aCdReadProblemO 0x003905D8: collides with a proven symbol
+undefined aCdReadProblemP 0x00390648: collides with a proven symbol
+undefined aFmnSceCdOpenS 0x00390500: collides with a proven symbol
+undefined aHomePs2LastVer_1 0x0038AAC0: collides with a proven symbol
+undefined aPadman 0x00393530: collides with a proven symbol
+undefined aWhileLoadingSD 0x00390540: collides with a proven symbol
+undefined iWakeupThread 0x001C5640: inside changed function iWakeupThread, start unknown
+undefined topId 0x00378D0C: collides with a proven symbol
+
+## Placed, but not proven: 561
+alias D_0034A5DC 0x0034A5DC -> 0x0034F8DE: between two shifts, contents do not settle it
+alias inv_SAV_currentSaveComment 0x0034A5DC -> 0x0034F8DE: between two shifts, contents do not settle it
+alias target D_0034A5DC 0x0034A5DC -> 0x0034F8DE: between two shifts, contents do not settle it
+c_rodata main/FMN_SCE_CD 0x00390500 -> 0x00396060: between two shifts, contents do not settle it
+c_rodata main/Initeng 0x00393260 -> 0x00398A04: between two shifts, contents do not settle it
+c_rodata main/PS2Boot_inv 0x00393520 -> 0x00398D78: between two shifts, contents do not settle it
+reloc 0x00102384 -> 0x0010271C: inside changed function fn_vFirstInitEngine
+reloc 0x00102388 -> 0x00102720: inside changed function fn_vFirstInitEngine
+reloc 0x0010238C -> 0x00102724: inside changed function fn_vFirstInitEngine
+reloc 0x001024D0 -> 0x00102868: inside changed function fn_vFirstInitEngine
+reloc 0x001024F8 -> 0x00102890: inside changed function fn_vFirstInitEngine
+reloc 0x0010250C -> 0x001028A4: inside changed function fn_vFirstInitEngine
+split, asm, sdk/libpad/libpad 0x001C7F30 -> 0x001CBB14: changed function _send_to_iop
+split, c, tempgrp/FMN/FMN_SCE_CD 0x00212F68 -> 0x00218368: changed function FMN_SCE_CD_Open
+split, c, tempgrp/PS2/VID_Play_inv 0x00215668 -> 0x0021A880: changed function func_00215668
+split, c, tempgrp/SVG/mcmngr 0x00140340 -> 0x00143748: changed function SVG_fn_s32CreateIconFilesForSave
+split, c, tempgrp/VIG/Vignette 0x00153428 -> 0x00156978: changed function inv_VIG_fn_vDisplayStartupImage
+split, c, tempgrp/snd/src/sndplay 0x0015F810 -> 0x0015CC00: changed function SND_fn_vCopySoundParam
+symbol FMN_SCE_CD_Open 0x00212F68 -> 0x00218368: changed function FMN_SCE_CD_Open
+symbol JFFTXT_vDrawString 0x001DD188 -> 0x001E25F8: changed function JFFTXT_vDrawString
+symbol PS2_fn_lInit 0x00141620 -> 0x00144B28: changed function PS2_fn_lInit
+symbol RW3_fn_vCreateAllRWObjectLEVEL 0x0014D7D8 -> 0x00150D20: changed function RW3_fn_vCreateAllRWObjectLEVEL
+symbol SND_fn_bSetResourceStaticVolumeSxdWave 0x001655D0 -> 0x001631E8: changed function SND_fn_bSetResourceStaticVolumeSxdWave
+symbol SND_fn_vCopySoundParam 0x0015F810 -> 0x0015CC00: changed function SND_fn_vCopySoundParam
+symbol SVG_fn_s32CreateIconFilesForSave 0x00140340 -> 0x00143748: changed function SVG_fn_s32CreateIconFilesForSave
+symbol SVG_fn_s32Query 0x0013FFD0 -> 0x001433C8: changed function SVG_fn_s32Query
+symbol TFMT_pszReadNextChar 0x00104B00 -> 0x00104E78: changed function TFMT_pszReadNextChar
+symbol TFMT_pszReadNextChar2 0x00104FC8 -> 0x00105310: changed function TFMT_pszReadNextChar2
+symbol TFMT_wPositionModulesAccordingToText 0x00105A70 -> 0x00105D60: changed function TFMT_wPositionModulesAccordingToText
+symbol TFMT_wPositionModulesAccordingToText2 0x00105D18 -> 0x00105FC8: changed function TFMT_wPositionModulesAccordingToText2
+symbol TrayReq 0x003EB490 -> 0x003F1150: bss between two shifts
+symbol VSync2 0x001C1210 -> 0x001C4DA0: changed function VSync2
+symbol _mmode 0x003EB470 -> 0x003F1130: bss between two shifts
+symbol _prio 0x003EB480 -> 0x003F1140: bss between two shifts
+symbol _rs_data 0x003EB4A0 -> 0x003F1160: bss between two shifts
+symbol _send_to_iop 0x001C7F30 -> 0x001CBB14: changed function _send_to_iop
+symbol a08u 0x003935A8 -> 0x00398E08: contents differ
+symbol a11s3d 0x00389BC0 -> 0x0038F6A0: contents differ
+symbol aBaslus20138 0x00389C40 -> 0x0038F720: contents differ
+symbol aCdOpensS 0x00390530 -> 0x00396090: between two shifts, contents do not settle it
+symbol aCdReadProblemA 0x003906D8 -> 0x00396238: between two shifts, contents do not settle it
+symbol aCdReadProblemC 0x00390618 -> 0x00396178: between two shifts, contents do not settle it
+symbol aCdReadProblemN 0x00390678 -> 0x003961D8: between two shifts, contents do not settle it
+symbol aCdReadProblemO 0x003905D8 -> 0x00396138: between two shifts, contents do not settle it
+symbol aCdReadProblemP 0x00390648 -> 0x003961A8: between two shifts, contents do not settle it
+symbol aCdReadProblemP_0 0x003906B0 -> 0x00396210: between two shifts, contents do not settle it
+symbol aCdReadProblemS 0x00390598 -> 0x003960F8: between two shifts, contents do not settle it
+symbol aCdReadProblemU 0x00390708 -> 0x00396268: between two shifts, contents do not settle it
+symbol aErrorInFmnSceL 0x00390830 -> 0x00396390: between two shifts, contents do not settle it
+symbol aErrorWhileLoad 0x00390880 -> 0x003963E0: between two shifts, contents do not settle it
+symbol aFmnSceCdOpenS 0x00390500 -> 0x00396060: between two shifts, contents do not settle it
+symbol aHomePs2LastVer_1 0x0038AAC0 -> 0x00390330: between two shifts, contents do not settle it
+symbol aIncreaseCMaxPa_0 0x00390518 -> 0x00396078: between two shifts, contents do not settle it
+symbol aLibpadTpaddmaS 0x0038DE58 -> 0x00393908: contents differ
+symbol aPsiilibkernl20 0x00378CD0 -> 0x0037DFD0: contents differ
+symbol aReadCmdFailD 0x00390818 -> 0x00396378: between two shifts, contents do not settle it
+symbol aRetryingCdRead 0x00390800 -> 0x00396360: between two shifts, contents do not settle it
+symbol aScecdopenSecto 0x00390578 -> 0x003960D8: between two shifts, contents do not settle it
+symbol aWhileLoadingSD 0x00390540 -> 0x003960A0: between two shifts, contents do not settle it
+symbol aWhileReadingSS 0x00390850 -> 0x003963B0: between two shifts, contents do not settle it
+symbol byte_34A5E7 0x0034A5E7 -> 0x0034F8E9: between two shifts, contents do not settle it
+symbol byte_3862D8 0x003862D8 -> 0x0038B6A0: between two shifts, contents do not settle it
+symbol byte_3862D9 0x003862D9 -> 0x0038B6A1: between two shifts, contents do not settle it
+symbol byte_3EB4B0 0x003EB4B0 -> 0x003F1170: bss between two shifts
+symbol byte_3EB4B1 0x003EB4B1 -> 0x003F1171: bss between two shifts
+symbol byte_3EB4B2 0x003EB4B2 -> 0x003F1172: bss between two shifts
+symbol dword_37169C 0x0037169C -> 0x0037599C: between two shifts, contents do not settle it
+symbol dword_386294 0x00386294 -> 0x0038B65C: between two shifts, contents do not settle it
+symbol dword_3862B8 0x003862B8 -> 0x0038B680: between two shifts, contents do not settle it
+symbol dword_3862C0 0x003862C0 -> 0x0038B688: between two shifts, contents do not settle it
+symbol dword_3862C8 0x003862C8 -> 0x0038B690: between two shifts, contents do not settle it
+symbol dword_3862DC 0x003862DC -> 0x0038B6A4: between two shifts, contents do not settle it
+symbol dword_3862E0 0x003862E0 -> 0x0038B6A8: between two shifts, contents do not settle it
+symbol dword_3862E4 0x003862E4 -> 0x0038B6AC: between two shifts, contents do not settle it
+symbol dword_3D8088 0x003D8088 -> 0x003DE300: bss between two shifts
+symbol dword_3D808C 0x003D808C -> 0x003DE304: bss between two shifts
+symbol dword_3D8094 0x003D8094 -> 0x003DE30C: bss between two shifts
+symbol dword_3D80A0 0x003D80A0 -> 0x003DE318: bss between two shifts
+symbol dword_3D80A8 0x003D80A8 -> 0x003DE320: bss between two shifts
+symbol dword_3D80AC 0x003D80AC -> 0x003DE324: bss between two shifts
+symbol dword_3D80B0 0x003D80B0 -> 0x003DE328: bss between two shifts
+symbol dword_3D80BC 0x003D80BC -> 0x003DE334: bss between two shifts
+symbol dword_3D80C0 0x003D80C0 -> 0x003DE338: bss between two shifts
+symbol dword_3D80C4 0x003D80C4 -> 0x003DE33C: bss between two shifts
+symbol dword_3D80CC 0x003D80CC -> 0x003DE344: bss between two shifts
+symbol dword_3D80D0 0x003D80D0 -> 0x003DE348: bss between two shifts
+symbol dword_3D80D4 0x003D80D4 -> 0x003DE34C: bss between two shifts
+symbol dword_3D80D8 0x003D80D8 -> 0x003DE350: bss between two shifts
+symbol dword_3D80DC 0x003D80DC -> 0x003DE354: bss between two shifts
+symbol dword_3D8AE4 0x003D8AE4 -> 0x003DE36C: bss between two shifts
+symbol dword_3D8AE8 0x003D8AE8 -> 0x003DE370: bss between two shifts
+symbol dword_3E1B24 0x003E1B24 -> 0x003E7424: bss between two shifts
+symbol dword_3E7DC4 0x003E7DC4 -> 0x003EDEC4: bss between two shifts
+symbol dword_3E7DC8 0x003E7DC8 -> 0x003EDEC8: bss between two shifts
+symbol dword_3E7DD0 0x003E7DD0 -> 0x003EDED0: bss between two shifts
+symbol dword_3E7DD4 0x003E7DD4 -> 0x003EDED4: bss between two shifts
+symbol dword_3E8234 0x003E8234 -> 0x003EE334: bss between two shifts
+symbol dword_3E8238 0x003E8238 -> 0x003EE338: bss between two shifts
+symbol dword_3EB4A4 0x003EB4A4 -> 0x003F1164: bss between two shifts
+symbol dword_3EB4A8 0x003EB4A8 -> 0x003F1168: bss between two shifts
+symbol dword_3EB4AC 0x003EB4AC -> 0x003F116C: bss between two shifts
+symbol fn_vChooseTheGoodInit 0x00100460 -> 0x00100818: changed function fn_vChooseTheGoodInit
+symbol fn_vFirstInitEngine 0x001022E8 -> 0x00102680: changed function fn_vFirstInitEngine
+symbol func_001002A0 0x001002A0 -> 0x001002A8: changed function func_001002A0
+symbol gu_FMN_SCE_CD_ReadSectors 0x002132D0 -> 0x00218550: changed function gu_FMN_SCE_CD_ReadSectors
+symbol inv_FMN_fn_lGetBigfileHandleSize 0x00213690 -> 0x00218900: changed function inv_FMN_fn_lGetBigfileHandleSize
+symbol inv_FMN_fn_lLoadFileFromCdWithCallback 0x002136D8 -> 0x00218920: changed function inv_FMN_fn_lLoadFileFromCdWithCallback
+symbol inv_FMN_fn_lLogCdError 0x002130E0 -> 0x00218448: changed function inv_FMN_fn_lLogCdError
+symbol inv_FMN_fn_lReadCdSectorRetry 0x002131F0 -> 0x00218488: changed function inv_FMN_fn_lReadCdSectorRetry
+symbol inv_SAV_fn_bCreateNewGameSave 0x00111420 -> 0x00111698: changed function inv_SAV_fn_bCreateNewGameSave
+symbol inv_SAV_fn_bProcessCurrentSaveRequest 0x00111158 -> 0x001113D0: changed function inv_SAV_fn_bProcessCurrentSaveRequest
+symbol inv_SAV_fn_bSaveCurrentGame 0x001451A0 -> 0x001486B0: changed function inv_SAV_fn_bSaveCurrentGame
+symbol inv_SAV_fn_bSelectOrReplaceSlot 0x00111228 -> 0x00111488: changed function inv_SAV_fn_bSelectOrReplaceSlot
+symbol inv_SAV_fn_lIsUnformattedDeviceReady 0x00145498 -> 0x001489B0: changed function inv_SAV_fn_lIsUnformattedDeviceReady
+symbol inv_SAV_fn_szGetSlotComment 0x001450B0 -> 0x001485C0: changed function inv_SAV_fn_szGetSlotComment
+symbol inv_SAV_fn_szGetSlotPlayerName 0x00145080 -> 0x00148590: changed function inv_SAV_fn_szGetSlotPlayerName
+symbol inv_SVG_fn_p_stScanAndLoadSaveDirectory 0x00141018 -> 0x00144518: changed function inv_SVG_fn_p_stScanAndLoadSaveDirectory
+symbol inv_VID_fn_bPlayMovie 0x002158D0 -> 0x0021AAC0: changed function inv_VID_fn_bPlayMovie
+symbol inv_VID_fn_vDrawVideoFrame 0x00215AD8 -> 0x0021ACE0: changed function inv_VID_fn_vDrawVideoFrame
+symbol inv_VIG_fn_vDisplayStartupImage 0x00153428 -> 0x00156978: changed function inv_VIG_fn_vDisplayStartupImage
+symbol inv_fn_bSaveGameToSlot 0x00145618 -> 0x00148B30: changed function inv_fn_bSaveGameToSlot
+symbol inv_fn_bSaveGameWithSlotCheck 0x00145728 -> 0x00148CB8: changed function inv_fn_bSaveGameWithSlotCheck
+symbol jpt_213118 0x00390730 -> 0x00396290: between two shifts, contents do not settle it
+symbol qword_34A5D0 0x0034A5D0 -> 0x0034F8D2: between two shifts, contents do not settle it
+symbol qword_34A5D8 0x0034A5D8 -> 0x0034F8DA: between two shifts, contents do not settle it
+symbol qword_389BB8 0x00389BB8 -> 0x0038F698: contents differ
+symbol sbrk 0x001C13A8 -> 0x001C4F38: changed function sbrk
+symbol sceCdPause 0x001CC1D0 -> 0x001D0468: changed function sceCdPause
+symbol sceCdRead 0x001CB9B8 -> 0x001CFCA0: changed function sceCdRead
+symbol sceCdReadChain 0x001CB6C8 -> 0x001CF9B8: changed function sceCdReadChain
+symbol sceCdReadIOPm 0x001CBB88 -> 0x001CFE68: changed function sceCdReadIOPm
+symbol sceCdSeek 0x001CBF60 -> 0x001D0238: changed function sceCdSeek
+symbol sceCdStandby 0x001CC048 -> 0x001D0308: changed function sceCdStandby
+symbol sceCdStop 0x001CC108 -> 0x001D03B8: changed function sceCdStop
+symbol sceCdSync 0x001CC290 -> 0x001D0518: changed function sceCdSync
+symbol sceCdSyncS 0x001CC338 -> 0x001D05B8: changed function sceCdSyncS
+symbol sceOpen 0x001C3C38 -> 0x001C7B30: changed function sceOpen
+symbol scePadChangeThreadPriority 0x001C8E48 -> 0x001CCE48: changed function scePadChangeThreadPriority
+symbol scePadEnterPressMode 0x001C8C00 -> 0x001CCBA4: changed function scePadEnterPressMode
+symbol scePadExitPressMode 0x001C8C20 -> 0x001CCBFC: changed function scePadExitPressMode
+symbol scePadGetButtonMask 0x001C8AB0 -> 0x001CC9DC: changed function scePadGetButtonMask
+symbol scePadGetFrameCount 0x001C8440 -> 0x001CC1AC: changed function scePadGetFrameCount
+symbol scePadGetReqState 0x001C8550 -> 0x001CC394: changed function scePadGetReqState
+symbol scePadGetState 0x001C84A8 -> 0x001CC268: changed function scePadGetState
+symbol scePadInfoAct 0x001C85A8 -> 0x001CC41C: changed function scePadInfoAct
+symbol scePadInfoComb 0x001C8698 -> 0x001CC53C: changed function scePadInfoComb
+symbol scePadInfoMode 0x001C8780 -> 0x001CC65C: changed function scePadInfoMode
+symbol scePadInfoPressMode 0x001C8BD0 -> 0x001CCB44: changed function scePadInfoPressMode
+symbol scePadInit 0x001C7FB8 -> 0x001CBC38: changed function scePadInit
+symbol scePadInit2 0x001C80F0 -> 0x001CBD78: changed function scePadInit2
+symbol scePadPortClose 0x001C8368 -> 0x001CC098: changed function scePadPortClose
+symbol scePadPortOpen 0x001C8210 -> 0x001CBE98: changed function scePadPortOpen
+symbol scePadRead 0x001C8460 -> 0x001CC1E8: changed function scePadRead
+symbol scePadSetActDirect 0x001C8940 -> 0x001CC838: changed function scePadSetActDirect
+symbol scePadSetReqState 0x001C8520 -> 0x001CC318: changed function scePadSetReqState
+symbol sceSifRebootIop 0x001C53C8 -> 0x001C9270: changed function sceSifRebootIop
+symbol start 0x00100008 -> 0x00100008: changed function start
+symbol topId 0x00378D0C -> 0x0037E010: between two shifts, contents do not settle it
+symbol topSema 0x003E8230 -> 0x003EE330: bss between two shifts
+symbol unk_34A5E0 0x0034A5E0 -> 0x0034F8E2: between two shifts, contents do not settle it
+symbol unk_378B9F 0x00378B9F -> 0x0037DE9F: contents differ
+symbol unk_393260 0x00393260 -> 0x00398A04: between two shifts, contents do not settle it
+symbol unk_394944 0x00394944 -> 0x0039A1C4: bss between two shifts
+symbol unk_3A3730 0x003A3730 -> 0x003A8EB0: bss between two shifts
+symbol unk_3A8C58 0x003A8C58 -> 0x003AE3D8: bss between two shifts
+symbol unk_3ADFF0 0x003ADFF0 -> 0x003B3770: bss between two shifts
+symbol unk_3AE995 0x003AE995 -> 0x003B4115: bss between two shifts
+symbol unk_3BA4D0 0x003BA4D0 -> 0x003BFC50: bss between two shifts
+symbol unk_3C3170 0x003C3170 -> 0x003C88F0: bss between two shifts
+symbol unk_3D8764 0x003D8764 -> 0x003DDF8C: bss between two shifts
+symbol unk_3D8774 0x003D8774 -> 0x003DDF9C: bss between two shifts
+symbol unk_3D8778 0x003D8778 -> 0x003DDFA0: bss between two shifts
+symbol unk_3D877C 0x003D877C -> 0x003DDFA4: bss between two shifts
+symbol unk_3D8ACC 0x003D8ACC -> 0x003DE2F4: bss between two shifts
+symbol unk_3E7E30 0x003E7E30 -> 0x003EDF30: bss between two shifts
+symbol unk_3E8240 0x003E8240 -> 0x003EE340: bss between two shifts
+symbol unk_3E86D0 0x003E86D0 -> 0x003EE3D0: bss between two shifts
+symbol unk_3EB4C0 0x003EB4C0 -> 0x003F1180: bss between two shifts
+symbol word_34A5E8 0x0034A5E8 -> 0x0034F8EA: between two shifts, contents do not settle it
+symbol word_3862BC 0x003862BC -> 0x0038B684: between two shifts, contents do not settle it
+undefined SND_fn_bSetResourceStaticVolumeSxdWave 0x001655D0 -> 0x001631E8: changed function SND_fn_bSetResourceStaticVolumeSxdWave
+undefined SND_fn_vCopySoundParam 0x0015F810 -> 0x0015CC00: changed function SND_fn_vCopySoundParam
+undefined TrayReq 0x003EB490 -> 0x003F1150: bss between two shifts
+undefined VSync2 0x001C1210 -> 0x001C4DA0: changed function VSync2
+undefined _mmode 0x003EB470 -> 0x003F1130: bss between two shifts
+undefined _prio 0x003EB480 -> 0x003F1140: bss between two shifts
+undefined _rs_data 0x003EB4A0 -> 0x003F1160: bss between two shifts
+undefined a08u 0x003935A8 -> 0x00398E08: contents differ
+undefined a11s3d 0x00389BC0 -> 0x0038F6A0: contents differ
+undefined aBaslus20138 0x00389C40 -> 0x0038F720: contents differ
+undefined aCdOpensS 0x00390530 -> 0x00396090: between two shifts, contents do not settle it
+undefined aCdReadProblemA 0x003906D8 -> 0x00396238: between two shifts, contents do not settle it
+undefined aCdReadProblemC 0x00390618 -> 0x00396178: between two shifts, contents do not settle it
+undefined aCdReadProblemN 0x00390678 -> 0x003961D8: between two shifts, contents do not settle it
+undefined aCdReadProblemO 0x003905D8 -> 0x00396138: between two shifts, contents do not settle it
+undefined aCdReadProblemP 0x00390648 -> 0x003961A8: between two shifts, contents do not settle it
+undefined aCdReadProblemP_0 0x003906B0 -> 0x00396210: between two shifts, contents do not settle it
+undefined aCdReadProblemS 0x00390598 -> 0x003960F8: between two shifts, contents do not settle it
+undefined aCdReadProblemU 0x00390708 -> 0x00396268: between two shifts, contents do not settle it
+undefined aErrorInFmnSceL 0x00390830 -> 0x00396390: between two shifts, contents do not settle it
+undefined aErrorWhileLoad 0x00390880 -> 0x003963E0: between two shifts, contents do not settle it
+undefined aFmnSceCdOpenS 0x00390500 -> 0x00396060: between two shifts, contents do not settle it
+undefined aHomePs2LastVer_1 0x0038AAC0 -> 0x00390330: between two shifts, contents do not settle it
+undefined aIncreaseCMaxPa_0 0x00390518 -> 0x00396078: between two shifts, contents do not settle it
+undefined aLibpadTpaddmaS 0x0038DE58 -> 0x00393908: contents differ
+undefined aPsiilibkernl20 0x00378CD0 -> 0x0037DFD0: contents differ
+undefined aReadCmdFailD 0x00390818 -> 0x00396378: between two shifts, contents do not settle it
+undefined aRetryingCdRead 0x00390800 -> 0x00396360: between two shifts, contents do not settle it
+undefined aScecdopenSecto 0x00390578 -> 0x003960D8: between two shifts, contents do not settle it
+undefined aWhileLoadingSD 0x00390540 -> 0x003960A0: between two shifts, contents do not settle it
+undefined aWhileReadingSS 0x00390850 -> 0x003963B0: between two shifts, contents do not settle it
+undefined byte_34A5E7 0x0034A5E7 -> 0x0034F8E9: between two shifts, contents do not settle it
+undefined byte_3862D8 0x003862D8 -> 0x0038B6A0: between two shifts, contents do not settle it
+undefined byte_3862D9 0x003862D9 -> 0x0038B6A1: between two shifts, contents do not settle it
+undefined byte_3EB4B0 0x003EB4B0 -> 0x003F1170: bss between two shifts
+undefined byte_3EB4B1 0x003EB4B1 -> 0x003F1171: bss between two shifts
+undefined byte_3EB4B2 0x003EB4B2 -> 0x003F1172: bss between two shifts
+undefined dword_37169C 0x0037169C -> 0x0037599C: between two shifts, contents do not settle it
+undefined dword_386294 0x00386294 -> 0x0038B65C: between two shifts, contents do not settle it
+undefined dword_3862B8 0x003862B8 -> 0x0038B680: between two shifts, contents do not settle it
+undefined dword_3862C0 0x003862C0 -> 0x0038B688: between two shifts, contents do not settle it
+undefined dword_3862C8 0x003862C8 -> 0x0038B690: between two shifts, contents do not settle it
+undefined dword_3862DC 0x003862DC -> 0x0038B6A4: between two shifts, contents do not settle it
+undefined dword_3862E0 0x003862E0 -> 0x0038B6A8: between two shifts, contents do not settle it
+undefined dword_3862E4 0x003862E4 -> 0x0038B6AC: between two shifts, contents do not settle it
+undefined dword_3D8088 0x003D8088 -> 0x003DE300: bss between two shifts
+undefined dword_3D808C 0x003D808C -> 0x003DE304: bss between two shifts
+undefined dword_3D8094 0x003D8094 -> 0x003DE30C: bss between two shifts
+undefined dword_3D80A0 0x003D80A0 -> 0x003DE318: bss between two shifts
+undefined dword_3D80A8 0x003D80A8 -> 0x003DE320: bss between two shifts
+undefined dword_3D80AC 0x003D80AC -> 0x003DE324: bss between two shifts
+undefined dword_3D80B0 0x003D80B0 -> 0x003DE328: bss between two shifts
+undefined dword_3D80BC 0x003D80BC -> 0x003DE334: bss between two shifts
+undefined dword_3D80C0 0x003D80C0 -> 0x003DE338: bss between two shifts
+undefined dword_3D80C4 0x003D80C4 -> 0x003DE33C: bss between two shifts
+undefined dword_3D80CC 0x003D80CC -> 0x003DE344: bss between two shifts
+undefined dword_3D80D0 0x003D80D0 -> 0x003DE348: bss between two shifts
+undefined dword_3D80D4 0x003D80D4 -> 0x003DE34C: bss between two shifts
+undefined dword_3D80D8 0x003D80D8 -> 0x003DE350: bss between two shifts
+undefined dword_3D80DC 0x003D80DC -> 0x003DE354: bss between two shifts
+undefined dword_3D8AE4 0x003D8AE4 -> 0x003DE36C: bss between two shifts
+undefined dword_3D8AE8 0x003D8AE8 -> 0x003DE370: bss between two shifts
+undefined dword_3E1B24 0x003E1B24 -> 0x003E7424: bss between two shifts
+undefined dword_3E7DC4 0x003E7DC4 -> 0x003EDEC4: bss between two shifts
+undefined dword_3E7DC8 0x003E7DC8 -> 0x003EDEC8: bss between two shifts
+undefined dword_3E7DD0 0x003E7DD0 -> 0x003EDED0: bss between two shifts
+undefined dword_3E7DD4 0x003E7DD4 -> 0x003EDED4: bss between two shifts
+undefined dword_3E8234 0x003E8234 -> 0x003EE334: bss between two shifts
+undefined dword_3E8238 0x003E8238 -> 0x003EE338: bss between two shifts
+undefined dword_3EB4A4 0x003EB4A4 -> 0x003F1164: bss between two shifts
+undefined dword_3EB4A8 0x003EB4A8 -> 0x003F1168: bss between two shifts
+undefined dword_3EB4AC 0x003EB4AC -> 0x003F116C: bss between two shifts
+undefined jpt_213118 0x00390730 -> 0x00396290: between two shifts, contents do not settle it
+undefined qword_34A5D0 0x0034A5D0 -> 0x0034F8D2: between two shifts, contents do not settle it
+undefined qword_34A5D8 0x0034A5D8 -> 0x0034F8DA: between two shifts, contents do not settle it
+undefined qword_389BB8 0x00389BB8 -> 0x0038F698: contents differ
+undefined sbrk 0x001C13A8 -> 0x001C4F38: changed function sbrk
+undefined sceCdPause 0x001CC1D0 -> 0x001D0468: changed function sceCdPause
+undefined sceCdRead 0x001CB9B8 -> 0x001CFCA0: changed function sceCdRead
+undefined sceCdReadIOPm 0x001CBB88 -> 0x001CFE68: changed function sceCdReadIOPm
+undefined sceCdSeek 0x001CBF60 -> 0x001D0238: changed function sceCdSeek
+undefined sceCdStandby 0x001CC048 -> 0x001D0308: changed function sceCdStandby
+undefined sceCdStop 0x001CC108 -> 0x001D03B8: changed function sceCdStop
+undefined sceCdSync 0x001CC290 -> 0x001D0518: changed function sceCdSync
+undefined sceCdSyncS 0x001CC338 -> 0x001D05B8: changed function sceCdSyncS
+undefined scePadInfoAct 0x001C85A8 -> 0x001CC41C: changed function scePadInfoAct
+undefined scePadInfoComb 0x001C8698 -> 0x001CC53C: changed function scePadInfoComb
+undefined scePadInfoMode 0x001C8780 -> 0x001CC65C: changed function scePadInfoMode
+undefined scePadInit 0x001C7FB8 -> 0x001CBC38: changed function scePadInit
+undefined scePadInit2 0x001C80F0 -> 0x001CBD78: changed function scePadInit2
+undefined scePadPortOpen 0x001C8210 -> 0x001CBE98: changed function scePadPortOpen
+undefined scePadSetReqState 0x001C8520 -> 0x001CC318: changed function scePadSetReqState
+undefined start 0x00100008 -> 0x00100008: changed function start
+undefined topId 0x00378D0C -> 0x0037E010: between two shifts, contents do not settle it
+undefined topSema 0x003E8230 -> 0x003EE330: bss between two shifts
+undefined unk_34A5E0 0x0034A5E0 -> 0x0034F8E2: between two shifts, contents do not settle it
+undefined unk_378B9F 0x00378B9F -> 0x0037DE9F: contents differ
+undefined unk_393260 0x00393260 -> 0x00398A04: between two shifts, contents do not settle it
+undefined unk_394944 0x00394944 -> 0x0039A1C4: bss between two shifts
+undefined unk_3A3730 0x003A3730 -> 0x003A8EB0: bss between two shifts
+undefined unk_3A8C58 0x003A8C58 -> 0x003AE3D8: bss between two shifts
+undefined unk_3ADFF0 0x003ADFF0 -> 0x003B3770: bss between two shifts
+undefined unk_3AE995 0x003AE995 -> 0x003B4115: bss between two shifts
+undefined unk_3BA4D0 0x003BA4D0 -> 0x003BFC50: bss between two shifts
+undefined unk_3C3170 0x003C3170 -> 0x003C88F0: bss between two shifts
+undefined unk_3D8764 0x003D8764 -> 0x003DDF8C: bss between two shifts
+undefined unk_3D8774 0x003D8774 -> 0x003DDF9C: bss between two shifts
+undefined unk_3D8778 0x003D8778 -> 0x003DDFA0: bss between two shifts
+undefined unk_3D877C 0x003D877C -> 0x003DDFA4: bss between two shifts
+undefined unk_3D8ACC 0x003D8ACC -> 0x003DE2F4: bss between two shifts
+undefined unk_3E7E30 0x003E7E30 -> 0x003EDF30: bss between two shifts
+undefined unk_3E8240 0x003E8240 -> 0x003EE340: bss between two shifts
+undefined unk_3E86D0 0x003E86D0 -> 0x003EE3D0: bss between two shifts
+undefined unk_3EB4C0 0x003EB4C0 -> 0x003F1180: bss between two shifts
+undefined word_34A5E8 0x0034A5E8 -> 0x0034F8EA: between two shifts, contents do not settle it
+undefined word_3862BC 0x003862BC -> 0x0038B684: between two shifts, contents do not settle it
+
+## Registered C data that differs: 22
+c_rodata main/FMN_SCE_CD at 0x00396060: retail bytes differ from USA
+c_rodata main/GamSave at 0x0038F830: retail bytes differ from USA
+c_rodata main/GamSave at 0x00398E00: retail bytes differ from USA
+c_rodata main/GamSave: string at +0x0 changed to 'BISLPS-25029%s'
+c_rodata main/GamSave: string at +0x8 changed to '%028u'
+c_rodata main/Initeng at 0x00398A04: retail bytes differ from USA
+c_rodata main/Initeng: no strings left, registration dropped
+c_rodata main/Initeng: string not in the target: 'rw'
+c_rodata main/PS2Boot_inv at 0x0038F730: retail bytes differ from USA
+c_rodata main/PS2Boot_inv at 0x00398D78: retail bytes differ from USA
+c_rodata main/PS2Boot_inv: string at +0x28 changed to '\x80?'
+c_rodata main/PS2Boot_inv: string at +0x28 changed to 'cdrom0:\\MODS\\IOPRP213.IMG;1'
+c_rodata main/mcmngr at 0x0038F6A0: retail bytes differ from USA
+c_rodata main/mcmngr: string at +0x0 changed to '%-11s #%3d'
+c_rodata main/mcmngr: string at +0x80 changed to 'BISLPS-25029*'
+c_rodata main/sndeetrans at 0x003905C8: retail bytes differ from USA
+c_rodata main/sndeetrans: string at +0x0 changed to '/home/jliard/rm2/cpa/tempgrp/snd/src/psx'
+c_rodata main/sndxdwav at 0x00390360: retail bytes differ from USA
+c_rodata main/sndxdwav: string at +0x0 changed to '/home/jliard/rm2/cpa/tempgrp/snd/src/snd'
+c_rodata main/sound3d at 0x00390390: retail bytes differ from USA
+split, asm, sdk/libkernl/thread dropped: its code is not in the target where expected
+text splits reordered to the target's link order (129 lines move)

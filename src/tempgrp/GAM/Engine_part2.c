@@ -19,6 +19,23 @@ extern GLI_tdstSpecificAttributesFor3D_ inv_GAM_stMainViewportAttributes3D;
 extern s32 dword_39A6F0[] __attribute__((section(".sdata")));
 extern u8 inv_GAM_a_ucMainThreadStack[];
 
+#ifdef VERSION_JPN
+#include "SVG/SVG.h"
+#include "SAI/SAI.h"
+
+/* Set until the memory card warning screens have been through once. */
+extern s32 inv_GAM_bCheckMemoryCard;
+/* sceMcGetDir result buffer for the save directory test. */
+extern u8 inv_GAM_a_ucMcDirEntry[0x40];
+
+s32 PS2_fn_lInit(void);
+void func_0013BB90(const char* path);
+s32 sceMcGetDir(s32 port, s32 slot, const char* name, u32 mode, s32 maxEntries, void* table);
+s32 sceMcSync(s32 mode, s32* cmd, s32* result);
+s32 sprintf(char* buffer, const char* format, ...);
+void func_00153550(void);
+#endif
+
 void fn_vReinitEngineClock(void);
 void func_001000C0(void);
 void func_001000C8(void);
@@ -62,6 +79,11 @@ s32 func_001002A0(void)
     s32 thread;
 
     __main();
+#ifdef VERSION_JPN
+    /* boot the IOP first, then play the RenderWare logo movie */
+    PS2_fn_lInit();
+    func_0013BB90("cdrom0:/video/rwlogons.pss");
+#endif
     memset(&param, 0x30, 0);
     param.entry = func_00100288;
     param.stack = inv_GAM_a_ucMainThreadStack;
@@ -125,6 +147,121 @@ void func_001003B0(void)
     inv_fn_vIsolateCurrentCharacterList();
 }
 
+#ifdef VERSION_JPN
+/* Waits a frame; whether X or O was just pressed. */
+s32 inv_GAM_fn_bWaitConfirm(void)
+{
+    fn_vTimerWait(15);
+    IPT_fn_vReadInput();
+    if (IPT_fn_bIsJoystickButtonJustPressed(0, 0x4000)) {
+        return 1;
+    }
+    return IPT_fn_bIsJoystickButtonJustPressed(0, 0x2000) != 0;
+}
+
+/* Left/right flips between the two pictures; returns the one confirmed. */
+s32 inv_GAM_fn_lChooseYesNo(void)
+{
+    s32 choice = 0;
+
+    while (!inv_GAM_fn_bWaitConfirm()) {
+        if (IPT_fn_bIsJoystickButtonJustPressed(0, 0x80) && choice == 0) {
+            func_00153550();
+            choice = 1;
+        }
+        if (IPT_fn_bIsJoystickButtonJustPressed(0, 0x20) && choice == 1) {
+            func_00153550();
+            choice = 0;
+        }
+    }
+    return choice;
+}
+
+/* Whether the card holds a save directory of this game. */
+s32 inv_GAM_fn_bHasSaveDirectory(void)
+{
+    char pattern[0x100];
+    s32 count;
+
+    sprintf(pattern, "%s*", REVO_PRODUCT_DIRECTORY);
+    sceMcGetDir(0, 0, pattern, 0, 1, inv_GAM_a_ucMcDirEntry);
+    sceMcSync(0, NULL, &count);
+    return count > 0;
+}
+
+/* 0: no card, 1: no room and no save to overwrite, 2: fine. */
+s32 inv_GAM_fn_lGetMemoryCardState(void)
+{
+    SVG_fn_s32Query(0, 0, NULL);
+    if (!inv_SAV_fn_bIsSaveDeviceReady()) {
+        return 0;
+    }
+    if (!inv_SAV_fn_bIsSaveDeviceFormatted()) {
+        return 2;
+    }
+    if (inv_fn_bCanSaveGame(SAI_fn_ucPlayerSaveValues())) {
+        return 2;
+    }
+    return inv_GAM_fn_bHasSaveDirectory() ? 2 : 1;
+}
+
+/* The warning screens shown at boot when saving will not work. */
+void inv_GAM_fn_vCheckMemoryCard(void)
+{
+    s32 warned;
+    s32 done = 0;
+
+    while (!done) {
+        warned = 0;
+        inv_VIG_fn_vDisplayStartupImage("mc_a", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 1);
+        switch (inv_GAM_fn_lGetMemoryCardState()) {
+        case 0:
+            inv_VIG_fn_vDisplayStartupImage("mc_b", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 1);
+            warned = 1;
+            inv_VIG_fn_vDisplayStartupImage("mc_b_tri", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 0);
+            break;
+        case 1:
+            inv_VIG_fn_vDisplayStartupImage("mc_c", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 1);
+            warned = 1;
+            inv_VIG_fn_vDisplayStartupImage("mc_c_tri", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 0);
+            break;
+        }
+        if (warned) {
+            /* blink the triangle until a button is pressed */
+            while (!inv_GAM_fn_bWaitConfirm()) {
+                fn_vTimerWait(40);
+                if (inv_GAM_fn_bWaitConfirm()) {
+                    break;
+                }
+                fn_vTimerWait(40);
+                if (inv_GAM_fn_bWaitConfirm()) {
+                    break;
+                }
+                fn_vTimerWait(40);
+                if (inv_GAM_fn_bWaitConfirm()) {
+                    break;
+                }
+                fn_vTimerWait(40);
+                if (inv_GAM_fn_bWaitConfirm()) {
+                    break;
+                }
+                fn_vTimerWait(40);
+                if (inv_GAM_fn_bWaitConfirm()) {
+                    break;
+                }
+                fn_vTimerWait(40);
+                func_00153550();
+            }
+            inv_VIG_fn_vDisplayStartupImage("mc_d_no", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 1);
+            inv_VIG_fn_vDisplayStartupImage("mc_d_yes", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 0);
+            done = inv_GAM_fn_lChooseYesNo();
+        } else {
+            done = 1;
+        }
+    }
+}
+#endif
+
 void fn_vChooseTheGoodInit(void)
 {
     switch (g_stEngineStructure.eEngineMode) {
@@ -145,6 +282,18 @@ void fn_vChooseTheGoodInit(void)
             INO_fn_wReadAllDevices();
         }
 
+#ifdef VERSION_JPN
+        if (inv_GAM_bCheckMemoryCard) {
+            inv_GAM_fn_vCheckMemoryCard();
+            inv_GAM_bCheckMemoryCard = 0;
+        }
+        padConnected = inv_IPT_fn_bIsPadConnected(0);
+        inv_VIG_fn_vDisplayStartupImage("rayman_0", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 1);
+        inv_VIG_fn_vDisplayStartupImage("rm_nopad_0", g_lVIDEO_WantedWidth, g_lVIDEO_WantedHeight, 0);
+        if (!padConnected) {
+            func_00153550();
+        }
+#else
         padConnected = inv_IPT_fn_bIsPadConnected(0);
         strcpy(padImage, "rayman_0");
         strcpy(noPadImage, "rm_nopad_0");
@@ -152,6 +301,7 @@ void fn_vChooseTheGoodInit(void)
                                         g_lVIDEO_WantedHeight, 1);
         inv_VIG_fn_vDisplayStartupImage(padConnected ? noPadImage : padImage, g_lVIDEO_WantedWidth,
                                         g_lVIDEO_WantedHeight, 0);
+#endif
         fn_vReinitEngineClock();
         g_stEngineStructure.xDemoMode = 0;
 

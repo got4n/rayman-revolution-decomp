@@ -257,7 +257,7 @@ void TransitionCallback(Transition* transition, s32 handle)
     TransitionBuffer* buffer;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/psx2/ee/sndeetrans.c",
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/psx2/ee/sndeetrans.c",
                               0x106);
     for (buffer = transition->buffers.first; buffer != NULL; buffer = buffer->next) {
         if (buffer->handle == handle) {
@@ -323,7 +323,7 @@ TransitionHandle SND_fn_lPlayTransitionSxdWave(TransitionSource* current, Transi
     }
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/psx2/ee/sndeetrans.c",
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/psx2/ee/sndeetrans.c",
                               0x14F);
 
     transition = SND_fn_pvMallocSndEx(0, sizeof(Transition));
@@ -421,7 +421,7 @@ s32 SND_fn_bSetParamTransitionSxdWave(TransitionHandle handle, _SoundParam* para
     s32 result;
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/psx2/ee/sndeetrans.c",
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/psx2/ee/sndeetrans.c",
                               0x1A8);
     if (handle == TRANSITION_INVALID) {
         result = 0;
@@ -445,7 +445,7 @@ s32 SND_fn_bSetNextTransitionSxdWave(Transition* transition, TransitionSource* s
     } else {
         SND_fn_vEnterCriticalSectionThreadSnd_();
         SND_fn_vMouchardThreadsnd(
-            "/home/ps2/last_version/dev/cpa/tempgrp/snd/src/psx2/ee/sndeetrans.c", 0x1CF);
+            REVO_SOURCE_ROOT "/tempgrp/snd/src/psx2/ee/sndeetrans.c", 0x1CF);
         transition->next = source;
         SND_fn_vQuitCriticalSectionThreadSnd();
         result = 1;
@@ -463,7 +463,7 @@ s32 SND_fn_bDoTransitionWithFadeSxdWave2(Transition* transition, TransitionSourc
         return 0;
     }
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/psx2/ee/sndeetrans.c",
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/psx2/ee/sndeetrans.c",
                               0x1E3);
     transition->pending = source;
     if (!transition->fading) {
@@ -493,7 +493,7 @@ s32 SND_fn_bDoTransitionWithFadeSxdWave(Transition* transition, TransitionSource
 void SND_fn_vStopTransitionSxdWave(TransitionHandle handle)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/psx2/ee/sndeetrans.c",
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/psx2/ee/sndeetrans.c",
                               0x20B);
     if (handle != TRANSITION_INVALID) {
         inv_SND_fn_p_stTransitionOf(handle)->stopped = 1;
@@ -505,7 +505,7 @@ void SND_fn_vStopTransitionSxdWave(TransitionHandle handle)
 void SND_fn_vPauseTransitionSxdWave(Transition* transition)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/psx2/ee/sndeetrans.c",
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/psx2/ee/sndeetrans.c",
                               0x21C);
     SND_fn_vPauseBufferSxd(transition->buffer);
     SND_fn_vQuitCriticalSectionThreadSnd();
@@ -514,7 +514,7 @@ void SND_fn_vPauseTransitionSxdWave(Transition* transition)
 void SND_fn_vResumeTransitionSxdWave(Transition* transition)
 {
     SND_fn_vEnterCriticalSectionThreadSnd_();
-    SND_fn_vMouchardThreadsnd("/home/ps2/last_version/dev/cpa/tempgrp/snd/src/psx2/ee/sndeetrans.c",
+    SND_fn_vMouchardThreadsnd(REVO_SOURCE_ROOT "/tempgrp/snd/src/psx2/ee/sndeetrans.c",
                               0x229);
     SND_fn_vResumeBufferSxd(transition->buffer);
     SND_fn_vQuitCriticalSectionThreadSnd();

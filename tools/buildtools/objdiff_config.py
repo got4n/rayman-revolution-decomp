@@ -81,7 +81,7 @@ def write_objdiff_json(path: Path, units: list[dict], categories: list[str]) -> 
         "custom_make": "tools/objdiff_build.cmd" if os.name == "nt" else "./tools/objdiff_build.sh",
         "build_target": True,
         "build_base": True,
-        "watch_patterns": ["src/**/*.c", "include/**/*.h", "config/revo.yaml"],
+        "watch_patterns": ["src/**/*.c", "include/**/*.h", "config/*/revo.yaml"],
         "ignore_patterns": ["build/**/*", "expected/**/*"],
         "options": {"function_reloc_diffs": "none"},
         "progress_categories": [

@@ -9,10 +9,13 @@ void SND_fn_vInitMallocSnd(void)
     fn_vConstruct_sndpsxmem(&inv_SND_memoryPool);
 }
 
+#ifndef VERSION_PAL
+/* Not in the PAL build, like func_00169DC0 it calls. */
 void func_00169B80(void)
 {
     func_00169DC0(&inv_SND_memoryPool);
 }
+#endif
 
 void SND_fn_vDesInitMallocSnd(void)
 {

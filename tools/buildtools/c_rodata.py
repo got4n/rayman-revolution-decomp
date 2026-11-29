@@ -8,13 +8,17 @@ import struct
 from dataclasses import replace
 
 from elf_match import ElfObject, load_symbol_addresses, _paired_hilo_target
+from revo_version import active
 
-REGISTRY = 'config/revo.c_rodata.json'
-START, END = 0x388D80, 0x392580
+VERSION = active()
+REGISTRY = VERSION.config('c_rodata.json')
+SYMBOL_ADDRS = VERSION.config('symbol_addrs.txt')
+_SECTIONS = VERSION.sections()
+START, END = _SECTIONS['.rodata'][0], _SECTIONS['.gcc_except_table'][0]
 FILE_DELTA = 0xFF000
 DATA_LAYOUTS = {
     '.rodata': (START, END, 'rodata.rodata.s', 'linked_rodata'),
-    '.sdata': (0x393200, 0x393EF8, 'sdata.data.s', 'linked_sdata'),
+    '.sdata': (_SECTIONS['.sdata'][0], sum(_SECTIONS['.sdata']), 'sdata.data.s', 'linked_sdata'),
 }
 
 
@@ -52,7 +56,7 @@ def registrations(root, section='.rodata'):
 
 def retail_data(root, row):
     start, size = int(row['start'], 16), row['size']
-    with (root / 'iso/SLUS_201.38').open('rb') as handle:
+    with (root / VERSION.iso).open('rb') as handle:
         handle.seek(start - FILE_DELTA)
         data = handle.read(size)
     if len(data) != size or hashlib.sha256(data).hexdigest() != row['retail_sha256']:
@@ -89,7 +93,7 @@ def retained_layout(root, splits, linked, section='.rodata'):
         text = f'.section {section}, "{flags}"\n.balign 1\n'
         if not generated:
             text += '\n'.join(symbols) + '\n'
-        text += f'.incbin "iso/SLUS_201.38", {cursor - FILE_DELTA}, {end - cursor}\n'
+        text += f'.incbin "{VERSION.iso}", {cursor - FILE_DELTA}, {end - cursor}\n'
         if not path.is_file() or path.read_text() != text:
             path.write_text(text)
         source = path.relative_to(root).as_posix()
@@ -140,7 +144,7 @@ def verified_view(root, row, retail, built, text_start):
         kind = 'string data' if strings else 'relocated C jump table'
         raise ValueError(f'{kind} differs from retail bytes')
 
-    addresses = load_symbol_addresses(root / 'config/revo.symbol_addrs.txt')
+    addresses = load_symbol_addresses(root / SYMBOL_ADDRS)
     expected = {(r.offset, r.kind): r for r in retail.relocations}
     local = [r for r in built.relocations if r.symbol_section == index]
     if not local or any(r.kind not in (5, 6) or r.symbol_kind != 3 or r.addend is not None for r in local):

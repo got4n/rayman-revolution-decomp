@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "comment": "PAL-only C string ranges, merged into revo.c_rodata.json by tools/port_version.py. 'replaces' drops the range ported from USA for that unit and section.",
+  "ranges": [
+    {
+      "tu": "main/sndxd",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038A7E0",
+      "size": 28,
+      "compiled_size": 26
+    },
+    {
+      "tu": "main/SNALoad_inv",
+      "replaces": true,
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038A318",
+      "size": 204,
+      "compiled_size": 204
+    },
+    {
+      "tu": "main/SNALoad_inv",
+      "replaces": true,
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00393488",
+      "size": 48,
+      "compiled_size": 45
+    }
+  ]
+}

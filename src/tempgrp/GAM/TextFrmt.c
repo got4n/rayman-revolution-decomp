@@ -47,6 +47,10 @@ static inline s32 inv_GAM_fn_lLetterIndex(s32 character)
     if (character < 0x20) {
         return 0;
     }
+#ifdef VERSION_JPN
+    /* the Japanese font has a glyph for every character from 0x20 on */
+    return character - 0x20;
+#else
     if (character >= 'a' && character <= 'z') {
         return character - 0x40;
     }
@@ -57,7 +61,19 @@ static inline s32 inv_GAM_fn_lLetterIndex(s32 character)
         return character - 0x40;
     }
     return character - 0x20;
+#endif
 }
+
+#ifdef VERSION_JPN
+/* The glyph of a Japanese character: the font has one for every character
+ * from FIRST on. */
+static inline s32 TFMT_lGlyphIndex(s32 character, s32 first)
+{
+    s32 index = character - first;
+
+    return character > first - 1 ? index : 0;
+}
+#endif
 
 void TFMT_vSetDefaultValuesCharacter(f32 _xCharWidth, f32 _xLineHeight, f32 _xCharZoom)
 {
@@ -231,6 +247,149 @@ s32 TFMT_lProcessFormater(stTfmtStatus_* p_stStatus, u8* szString, u8* p_bLineBr
     return length + 1;
 }
 
+#ifdef VERSION_JPN
+u8* TFMT_pszReadNextChar2(stTfmtStatus_* _p_stStatus, HIE_tdstSuperObject_* text, u8* _pszCurrentChar,
+                          u8* _p_ucReturnedChar, u8* _p_bLineBreak, s32 bDisplayFullString, s16* wCurrentChar, s32* ulEvent,
+                          u32** ulDelay, s16* wCurrentChar4Channels, u16* p_uwIndexOfChar)
+{
+    u8 ucTemp;
+    s32 i;
+    u8 bStartLine;
+    f32 xZoom;
+    f32 xWidth;
+    f32 xPrevWidth;
+    f32 xPrevZoom;
+    s32 lNbChar;
+    u16 uwLenString;
+    u8 ucChar;
+
+    xWidth = 0.0f;
+    xPrevWidth = 0.0f;
+    xZoom = 0.0f;
+    xPrevZoom = 0.0f;
+    *_p_bLineBreak = 0;
+    lNbChar = 0;
+
+    if (!bDisplayFullString) {
+        bStartLine = 1;
+        i = 0;
+        uwLenString = inv_strlen(_pszCurrentChar);
+        ucChar = _pszCurrentChar[*wCurrentChar];
+        if (*ulEvent) {
+            if (ucChar == '/') {
+                if ((u8) (_pszCurrentChar[*wCurrentChar] + 1) == 'E' || (u8) (_pszCurrentChar[*wCurrentChar] + 1) == 'e') {
+                    (*wCurrentChar)++;
+                    (*wCurrentChar)++;
+                    *ulEvent = inv_atoi(_pszCurrentChar + *wCurrentChar);
+                    while (_pszCurrentChar[(*wCurrentChar)++] != ':')
+                        ;
+                } else {
+                    *ulEvent = 0;
+                }
+            } else {
+                *ulEvent = 0;
+            }
+            *_p_ucReturnedChar = 0;
+            return _pszCurrentChar + uwLenString;
+        }
+        {
+            while (ucChar == '/') {
+                (*wCurrentChar)++;
+                ucChar = _pszCurrentChar[*wCurrentChar];
+                if (ucChar == 'E' || ucChar == 'e') {
+                    (*wCurrentChar)++;
+                    *ulEvent = inv_atoi(_pszCurrentChar + *wCurrentChar);
+                    while (_pszCurrentChar[(*wCurrentChar)++] != ':')
+                        ;
+                    *_p_ucReturnedChar = 0;
+                    return _pszCurrentChar + uwLenString;
+                }
+                if (ucChar == 'D' || ucChar == 'd' || ucChar == 'P' || ucChar == 'p') {
+                    (*wCurrentChar)++;
+                    **ulDelay = inv_atoi(_pszCurrentChar + *wCurrentChar);
+                    if (ucChar == 'P' || ucChar == 'p')
+                        **ulDelay = -**ulDelay;
+                    while (_pszCurrentChar[(*wCurrentChar)++] != ':')
+                        ;
+                    *_p_ucReturnedChar = 0;
+                    return _pszCurrentChar + uwLenString;
+                }
+                while (_pszCurrentChar[(*wCurrentChar)++] != ':')
+                    ;
+                ucChar = _pszCurrentChar[*wCurrentChar];
+            }
+        }
+        *wCurrentChar4Channels = -1;
+        if (*wCurrentChar >= 0) {
+            while (*wCurrentChar >= i) {
+                ucChar = _pszCurrentChar[i];
+                if (ucChar == '/') {
+                    i += TFMT_lProcessFormater(_p_stStatus, _pszCurrentChar + i + 1, _p_bLineBreak, &bStartLine);
+                } else {
+                    xZoom = _p_stStatus->xCharZoom;
+                    if (xZoom == 0.0f) {
+                        if (TFMT_ga_ulNbScale != 0)
+                            xZoom = TFMT_ga_fLetterScale[lNbChar % (u32) TFMT_ga_ulNbScale];
+                        else
+                            xZoom = 1.0f;
+                    }
+                    _p_stStatus->xCurCharZoom = xZoom;
+                    if (_p_stStatus->xCharWidth != 0.0f) {
+                        /* the empty asm statements make loop.c keep the retail loop invariants */
+                        __asm__ volatile("");
+                        xWidth = _p_stStatus->xCharWidth;
+                    } else {
+                        __asm__ volatile("");
+                        ucTemp = (u8) TFMT_lGlyphIndex(ucChar, 0x20);
+                        xWidth = TFMT_ga_fLetterSpacing[ucTemp];
+                    }
+                    __asm__ volatile("" : : "r"(i));
+                    (*wCurrentChar4Channels)++;
+                    if (!bStartLine)
+                        _p_stStatus->xBaseToAddX += xPrevZoom * xPrevWidth;
+                    else
+                        bStartLine = 0;
+                    lNbChar++;
+                    xPrevZoom = xZoom;
+                    xPrevWidth = xWidth;
+                }
+                i++;
+            }
+        }
+        _p_stStatus->xCurCharWidth = xZoom * xWidth;
+        _p_stStatus->xBaseCharX += _p_stStatus->xBaseToAddX;
+    } else {
+        bStartLine = 0;
+        uwLenString = inv_strlen(_pszCurrentChar);
+        lNbChar = *p_uwIndexOfChar;
+        while (*_pszCurrentChar++ == '/')
+            _pszCurrentChar += TFMT_lProcessFormater(_p_stStatus, _pszCurrentChar, _p_bLineBreak, &bStartLine);
+        ucChar = _pszCurrentChar[-1];
+        xZoom = _p_stStatus->xCharZoom;
+        if (xZoom == 0.0f) {
+            if (TFMT_ga_ulNbScale != 0)
+                xZoom = TFMT_ga_fLetterScale[lNbChar % (u32) TFMT_ga_ulNbScale];
+            else
+                xZoom = 1.0f;
+        }
+        _p_stStatus->xCurCharZoom = xZoom;
+        if (!bStartLine)
+            _p_stStatus->xBaseCharX += _p_stStatus->xBaseToAddX;
+        else
+            bStartLine = 0;
+        if (_p_stStatus->xCharWidth != 0.0f) {
+            _p_stStatus->xBaseToAddX = xZoom * _p_stStatus->xCharWidth;
+        } else {
+            _p_stStatus->xBaseToAddX = xZoom * TFMT_ga_fLetterSpacing[(u8) TFMT_lGlyphIndex(ucChar, 0x20)];
+        }
+        _p_stStatus->xCurCharWidth = _p_stStatus->xBaseToAddX;
+        lNbChar++;
+    }
+    *_p_ucReturnedChar = ucChar;
+    *p_uwIndexOfChar = lNbChar;
+    return bDisplayFullString ? _pszCurrentChar : _pszCurrentChar + uwLenString;
+}
+#else
 u8* TFMT_pszReadNextChar2(stTfmtStatus_* _p_stStatus, HIE_tdstSuperObject_* text, u8* _pszCurrentChar,
                           u8* _p_ucReturnedChar, u8* _p_bLineBreak, s32 bDisplayFullString, s16* wCurrentChar, s32* ulEvent,
                           u32** ulDelay, s16* wCurrentChar4Channels, u16* p_uwIndexOfChar)
@@ -368,6 +527,7 @@ u8* TFMT_pszReadNextChar2(stTfmtStatus_* _p_stStatus, HIE_tdstSuperObject_* text
     *p_uwIndexOfChar = lNbChar;
     return bDisplayFullString ? _pszCurrentChar : _pszCurrentChar + uwLenString;
 }
+#endif
 
 u8* func_00105540(u8* string, u8* character, s32 initialMode, s16* index, s32* result, u32** state,
                   u16* count, u16* advance)
@@ -542,6 +702,9 @@ s32 TFMT_wPositionModulesAccordingToText(stTfmtStatus_* status, HIE_tdstSuperObj
                 } else {
                     letter = character;
                     original = letter;
+#ifdef VERSION_JPN
+                    letter = TFMT_lGlyphIndex(original, 0x20);
+#else
                     if (letter < 0x20) {
                         letter = 0;
                     } else if (letter >= 'a' && letter <= 'z') {
@@ -551,6 +714,7 @@ s32 TFMT_wPositionModulesAccordingToText(stTfmtStatus_* status, HIE_tdstSuperObj
                     } else {
                         letter = original < 0xA0 ? letter - 0x20 : original - 0x40;
                     }
+#endif
                     element = (s16) (OffsetObjectTable + (u8) letter);
                 }
                 if (element < 0 || element >= elementCount) {
@@ -575,6 +739,58 @@ s32 TFMT_wPositionModulesAccordingToText(stTfmtStatus_* status, HIE_tdstSuperObj
     return result;
 }
 
+#ifdef VERSION_JPN
+s32 TFMT_wPositionModulesAccordingToText2(u8* string, s32 _lStart, s32 _lEnd, u8* bFirstTimeZ, s16* pwCurrentChar,
+                                          u32* ulDelay)
+{
+    s32 initialMode = 0;
+    u8 character;
+    s16 currentIndex = 0;
+    u16 count = 0;
+    u16 advance;
+    s32 result = 0;
+    u32* currentState = ulDelay;
+    u8* end;
+    s32 element;
+    s32 letter;
+    s32 original;
+
+    if (_lEnd < 0) {
+        end = string + inv_strlen(string);
+    } else {
+        end = string + _lEnd;
+    }
+    currentIndex = *pwCurrentChar;
+    if (currentIndex == -1) {
+        currentIndex = 0;
+        initialMode = 1;
+    }
+    string += _lStart;
+    advance = _lStart;
+    while (string < end && *string != 0) {
+        while (string < end) {
+            string = func_00105540(string, &character, initialMode, &currentIndex, &result,
+                                   &currentState, &count, &advance);
+            if (character < 0x20) {
+                element = -1;
+            } else {
+                letter = character;
+                original = letter;
+                letter = TFMT_lGlyphIndex(original, 0x20);
+                element = (s16) (OffsetObjectTable + (u8) letter);
+            }
+            if (element < 0) {
+                *pwCurrentChar = currentIndex;
+                return result;
+            }
+            count++;
+            currentIndex++;
+            *pwCurrentChar = currentIndex;
+        }
+    }
+    return result;
+}
+#else
 s32 TFMT_wPositionModulesAccordingToText2(u8* string, s32 _lStart, s32 _lEnd, u8* bFirstTimeZ, s16* pwCurrentChar,
                                           u32* ulDelay)
 {
@@ -611,6 +827,9 @@ s32 TFMT_wPositionModulesAccordingToText2(u8* string, s32 _lStart, s32 _lEnd, u8
             } else {
                 letter = character;
                 original = letter;
+#ifdef VERSION_JPN
+                letter = letter > 0x1F ? letter - 0x20 : 0;
+#else
                 if (letter < 0x20) {
                     letter = 0;
                 } else if (letter >= 'a' && letter <= 'z') {
@@ -620,6 +839,7 @@ s32 TFMT_wPositionModulesAccordingToText2(u8* string, s32 _lStart, s32 _lEnd, u8
                 } else {
                     letter = original < 0xA0 ? letter - 0x20 : original - 0x40;
                 }
+#endif
                 element = (s16) (OffsetObjectTable + (u8) letter);
             }
             if (element < 0) {
@@ -633,6 +853,7 @@ s32 TFMT_wPositionModulesAccordingToText2(u8* string, s32 _lStart, s32 _lEnd, u8
     }
     return result;
 }
+#endif
 
 void TFMT_vInitTextAfficheStructure(void)
 {

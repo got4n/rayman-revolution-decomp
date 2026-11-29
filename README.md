@@ -1,6 +1,16 @@
 ﻿# Rayman Revolution (PS2) - decompilation project
 
-This project aims to decompile Rayman Revolution (PS2). This targets the NTSC-U (SLUS_201.38) build of the game (33618569b7a1aa23300e9d1139510220189b3abe). 
+This project aims to decompile Rayman Revolution (PS2). The NTSC-U build is the reference one, but the same source builds the following executables, all of them matching:
+
+| Version | Executable | SHA1 | `--version` |
+|---------|------------|------|-------------|
+| NTSC-U | `SLUS_201.38` | `33618569b7a1aa23300e9d1139510220189b3abe` | `usa` (default) |
+| PAL | `SLES_500.44` | `425c777247a56b4d6d7120088c70d970c45cc41b` | `pal` |
+| NTSC-J | `SLPS_250.29` | `876cd05c18b3daf52581c372ee53ae31eb128235` | `jpn` |
+| NTSC-K | `SLPM_675.19` | `e31d25ed16863a6f0d213a0677b6299242373b3d` | `kor` |
+
+To build another version, put its executable in `iso/` and run `python3 configure.py --version pal`, then `ninja`. See [docs/build.md](docs/build.md#other-versions) for more.
+
 This is used for the native PC port of the game: https://github.com/got4n/rayman2-revolution-pc
 
 Obviously, no assets are provided, you'll have to provide the executable from your own copy of the game.
@@ -12,10 +22,15 @@ Alongside it, is a decompilation of the UBISOUND.IRX module. However, since this
 
 # Progress
 
-| Binary | Functions | Code bytes |
-|--------|-----------|------------|
-| `SLUS_201.38`, game code | 3,472 / 3,472 (100%) | 702,736 / 702,736 (100%) |
-| `UBISOUND.IRX` | 693 / 693 (100%) | 79,032 / 79,032 (100%) |
+Every version matches 100%, from the same C:
+
+| Binary | Version | Match |
+|--------|---------|-------|
+| `SLUS_201.38`, game code | NTSC-U | 100% (3,472 / 3,472 functions, 702,736 / 702,736 code bytes) |
+| `SLES_500.44`, game code | PAL | 100% |
+| `SLPS_250.29`, game code | NTSC-J | 100% |
+| `SLPM_675.19`, game code | NTSC-K | 100% |
+| `UBISOUND.IRX` | sound module | 100% (693 / 693 functions, 79,032 / 79,032 code bytes) |
 
 Small disclaimer: please read the section under talking about objdiff.
 
@@ -60,7 +75,7 @@ Please don't be too annoyed with these!
 
 # About objdiff's 100%
 
-Out of the box, objdiff 3.6.1 says 3,319 / 3,468 functions (95.7%). The 149 other functions have the exact same machine code as retail. All of them load a float constant:
+Out of the box, on the NTSC-U build, objdiff 3.6.1 says 3,319 / 3,468 functions (95.7%). The 149 other functions have the exact same machine code as retail. All of them load a float constant:
 
 - GCC puts float constants in an anonymous `.lit4` pool and loads them with an `R_MIPS_LITERAL` relocation (`.lit4+0x4000`, the `0x4000` being GCC's bias in the instruction).
 - The retail asm loads the same constant with `%gp_rel(D_00392700)($gp)`, an `R_MIPS_GPREL16` relocation to a named symbol.

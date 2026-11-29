@@ -261,10 +261,14 @@ s32 inv_SAV_fn_bProcessCurrentSaveRequest(void)
             }
             return inv_SAV_fn_bSaveSelectedSlot(inv_SAV_stCurrentSlot);
         }
+#ifdef VERSION_JPN
+        return inv_SAV_fn_bSaveCurrentGame(inv_SAV_stCurrentSlot, 1);
+#else
         if (inv_fn_bCanSaveGame(SAI_fn_ucPlayerSaveValues()) == 0) {
             return 0;
         }
         return inv_SAV_fn_bSaveCurrentGame(inv_SAV_stCurrentSlot);
+#endif
     }
     return 0;
 }
@@ -289,8 +293,17 @@ s32 inv_SAV_fn_bSelectOrReplaceSlot(s16 index)
         }
         inv_SAV_stCurrentSlot[0].info.modificationTime = 0;
         inv_SAV_stCurrentSlot[0].info.valid = 0;
+#ifdef VERSION_JPN
+        result = inv_SAV_fn_bSaveCurrentGame(inv_SAV_stCurrentSlot, 0);
+#else
         result = inv_SAV_fn_bSaveCurrentGame(inv_SAV_stCurrentSlot);
+#endif
+#ifdef VERSION_JPN
+        /* copied as bytes: the last word is moved unaligned */
+        *(SaveSlotInfoBytes*) &slot->info = *(SaveSlotInfoBytes*) &inv_SAV_stCurrentSlot[0].info;
+#else
         slot->info = inv_SAV_stCurrentSlot[0].info;
+#endif
         return result;
     }
     return inv_SAV_fn_bSaveSelectedSlot(inv_SAV_stCurrentSlot);
@@ -334,7 +347,11 @@ s32 inv_SAV_fn_bCreateNewGameSave(void)
     inv_SAV_stCurrentSlot[0].id = -1;
     inv_SAV_stCurrentSlot[0].info.valid = 0;
     inv_SAV_stCurrentSlot[0].info.modificationTime = 0;
+#ifdef VERSION_JPN
+    return inv_SAV_fn_bSaveCurrentGame(inv_SAV_stCurrentSlot, 1);
+#else
     return inv_SAV_fn_bSaveCurrentGame(inv_SAV_stCurrentSlot);
+#endif
 }
 
 void inv_fn_vFreeLevelDynamicLists(void)

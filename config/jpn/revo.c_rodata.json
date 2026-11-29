@@ -1,0 +1,849 @@
+{
+  "schema_version": 1,
+  "ranges": [
+    {
+      "tu": "main/Engine_part2",
+      "comment": "the logo movie and the memory card screens",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038E100",
+      "size": 124,
+      "compiled_size": 123,
+      "retail_sha256": "8d7e0b8c6249d606754000ff4335cad9fe52e40d70a7c782bbb0b180cb311ae5"
+    },
+    {
+      "tu": "main/Initeng",
+      "start": "0x0038E180",
+      "size": 168,
+      "compiled_size": 165,
+      "retail_sha256": "acbc01b862f57f91da1c254c9ab5f2dae6d9dd563844b44dd1c9289096995ee1"
+    },
+    {
+      "tu": "main/Micros",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038E228",
+      "size": 436,
+      "compiled_size": 435,
+      "retail_sha256": "be6d320a1b4880a009a7178c906737904885256b0a791a446845582e6b702500"
+    },
+    {
+      "tu": "main/Objinit",
+      "start": "0x0038E3E0",
+      "size": 20,
+      "retail_sha256": "1e897c9fa80b63aaa6edafe09304e61e7a6363589522f4054594feb802077d33"
+    },
+    {
+      "tu": "main/TextFrmt",
+      "start": "0x0038E400",
+      "size": 528,
+      "retail_sha256": "3c36c02d5fd13a838b20a8800c502ee38a3b5f554461506be13c77a17d916e19"
+    },
+    {
+      "tu": "main/3dData",
+      "start": "0x0038E610",
+      "size": 24,
+      "retail_sha256": "e3110b0a5aa0c421e0d2c70b67141ce1ba56dc15555592208890b203b4b9b112"
+    },
+    {
+      "tu": "main/Brain",
+      "start": "0x0038E630",
+      "size": 24,
+      "retail_sha256": "eeff383897b75cf0eb4f478ebd913f172e113062f80a87ed8468516e94f8ca44"
+    },
+    {
+      "tu": "main/CollSet",
+      "start": "0x0038E650",
+      "size": 24,
+      "retail_sha256": "8ed0b0e65e77cb73d4bc62e481a74799618c83a5e9bc83a512224ed189db317e"
+    },
+    {
+      "tu": "main/StdGame",
+      "start": "0x0038E670",
+      "size": 24,
+      "retail_sha256": "408e34e647bc6090b7f45a49127558aeea3a754a79367e7499ff08bb31d1e92c"
+    },
+    {
+      "tu": "main/Light",
+      "start": "0x0038E6A0",
+      "size": 20,
+      "retail_sha256": "335652c22b9bfdca46b32c177f8100c03fac60d0aacd735ba586b423484b0616"
+    },
+    {
+      "tu": "main/rw3_api_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038E6B8",
+      "size": 512,
+      "compiled_size": 509,
+      "retail_sha256": "46af65e04041361c6baac6f8b2c57cbf823ba49eaef5ff2ca1db3f91fe73d234"
+    },
+    {
+      "tu": "main/Joystick",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038E8B8",
+      "size": 168,
+      "compiled_size": 166,
+      "retail_sha256": "2e49c44b948cad44c9be931839ef42b000329c78ac1c52e47f8f1f4f24cf0f1a"
+    },
+    {
+      "tu": "main/IPT_Kwan",
+      "start": "0x0038E960",
+      "size": 216,
+      "retail_sha256": "d3c34e088069b0e99ade48b545f011bd9508f5eed25196b7e7971fceacfe8714"
+    },
+    {
+      "tu": "main/Position_part2",
+      "start": "0x0038EA40",
+      "size": 928,
+      "retail_sha256": "b0f431cbecb38352041768abab19a167d3a98c393106b4684835f1cbbc911738"
+    },
+    {
+      "tu": "main/Position",
+      "start": "0x0038EDE0",
+      "size": 288,
+      "retail_sha256": "abaf2a18b16a0b0927c09ff19e0edda1022eec67ef3f96eae84535da78e1227e"
+    },
+    {
+      "tu": "main/VID_Logo_inv",
+      "comment": "the boot movie player's strings and constants",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038EF00",
+      "size": 1788,
+      "compiled_size": 1788,
+      "retail_sha256": "c40495b8a12b79d5f554ff5e406d937819c98c7887f565b3dc0c11d042ac2c85"
+    },
+    {
+      "tu": "main/mcmngr",
+      "comment": "\"%-11s #%3d\" instead of \"%-11s %3d%%\"",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038F6A0",
+      "size": 144,
+      "compiled_size": 142,
+      "retail_sha256": "6130f9c44010309e1d2fde617f6eb3195f038d1e60b22014f189a1e54d1d315a"
+    },
+    {
+      "tu": "main/PS2Boot_inv",
+      "comment": "IOPRP213.IMG instead of IOPRP205.IMG",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038F730",
+      "size": 84,
+      "compiled_size": 81,
+      "retail_sha256": "f356b0a306967154a75f493135b86c3c3415c2dcbbaf3ec528de242a918072c9"
+    },
+    {
+      "tu": "main/ShadDraw",
+      "start": "0x0038F790",
+      "size": 160,
+      "retail_sha256": "6eb0fb0969d675e2a01674f2564b37cac64853b4d163e2d011074f6b21045800"
+    },
+    {
+      "tu": "main/GamSave",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038F830",
+      "size": 16,
+      "compiled_size": 15,
+      "retail_sha256": "27c47688b1229d07882603341665ae1fedc36be512e90670bb70ec07decdfa42"
+    },
+    {
+      "tu": "main/fade",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038F840",
+      "size": 28,
+      "compiled_size": 28,
+      "retail_sha256": "90a08a55f78aef34223005e62179f9fb57c1e7a99200989bbf35beafcf7252ae"
+    },
+    {
+      "tu": "main/rw3_ato_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038F860",
+      "size": 328,
+      "compiled_size": 328,
+      "retail_sha256": "7207da425c218fb45dad1c69bb93e28e46ae03077c98036adb0e032efa3c3824"
+    },
+    {
+      "tu": "main/rw3_atofil_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038F9A8",
+      "size": 200,
+      "compiled_size": 199,
+      "retail_sha256": "af2de1829eb02a544293bb15de59ad5f4fd3ecf0640447aa86524e985d1182ba"
+    },
+    {
+      "tu": "main/rw3_clump_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FA70",
+      "size": 28,
+      "compiled_size": 28,
+      "retail_sha256": "0af8be81aaffc4bac9957da652896fcbecf50de54915ecf9fb18309f93c33c65"
+    },
+    {
+      "tu": "main/rw3_light_inv",
+      "start": "0x0038FA90",
+      "size": 24,
+      "retail_sha256": "4e5863a3a31c51dc8f7602fa178da7b90642810ea64d8020b705b54657f55bcf"
+    },
+    {
+      "tu": "main/rw3_lights_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FAA8",
+      "size": 128,
+      "compiled_size": 126,
+      "retail_sha256": "a426bd2cfed96e09c8c1d1ea1a5d90eab2874150f369a981f2a680b6d5e5aea4"
+    },
+    {
+      "tu": "main/rw3_object",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FB28",
+      "size": 40,
+      "compiled_size": 37,
+      "retail_sha256": "5308fff777f72844a545ff6e5cdda79f1720459f7961cc0bccf03f205a3825cb"
+    },
+    {
+      "tu": "main/rw3_pp_lightmap",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FB50",
+      "size": 444,
+      "compiled_size": 444,
+      "retail_sha256": "949d6760def39ed546bdd98da435a05de9fb4f4a05f59f603c96040d54ec0993"
+    },
+    {
+      "tu": "main/rw3_pp_lmpal_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FD10",
+      "size": 152,
+      "compiled_size": 152,
+      "retail_sha256": "4c44284aafe5092be58f425644843b2029a5d11266c63a7e038420637ee9c29d"
+    },
+    {
+      "tu": "main/rw3_pp_mat_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FDA8",
+      "size": 112,
+      "compiled_size": 111,
+      "retail_sha256": "860a61b28985ac97a193aebfaa8f5a3f0bfdd14e15d311f053cab71108262e57"
+    },
+    {
+      "tu": "main/rw3_pp_setup",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FE18",
+      "size": 104,
+      "compiled_size": 103,
+      "retail_sha256": "100b8e124a9662c0d7dccaa000b1b9833cfe2f990a0fdffab383b171a8171946"
+    },
+    {
+      "tu": "main/rw3_render_inv",
+      "start": "0x0038FEA0",
+      "size": 112,
+      "retail_sha256": "9dbe15c786386392b27b837a2282869f5c6af0fd9cfb591cc132330f543962cb"
+    },
+    {
+      "tu": "main/rw3_rwr_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FF10",
+      "size": 80,
+      "compiled_size": 77,
+      "retail_sha256": "0cf4d1475a3d3c1f5b623dbea06e7b373de526e5ba2d9c38038ceaa95121c450"
+    },
+    {
+      "tu": "main/Vignette",
+      "comment": "the Japanese logo fades",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FF60",
+      "size": 12,
+      "compiled_size": 9,
+      "retail_sha256": "2da7f4a8080b6c3362c82a73bf9700e77ceb88e742eb524edc8474fe1715fc6b"
+    },
+    {
+      "tu": "main/rw3_scam_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FF70",
+      "size": 116,
+      "compiled_size": 113,
+      "retail_sha256": "4e3bc0fdd9200238ebb4704ef7d936620099bda0a94272aa995bc61e06d41ca2"
+    },
+    {
+      "tu": "main/rw3_shadow_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x0038FFE8",
+      "size": 48,
+      "compiled_size": 48,
+      "retail_sha256": "425fbf141c9da23c456dd7c0cc9b94db8a897a46847ae03269e44f806da618dd"
+    },
+    {
+      "tu": "main/rw3_vshw_inv",
+      "start": "0x00390020",
+      "size": 20,
+      "retail_sha256": "0bd4e7e8c560e172d902881bc39f59abf949415e2edf8db03eef21a6925852cc"
+    },
+    {
+      "tu": "main/rw3_world_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00390038",
+      "size": 76,
+      "compiled_size": 76,
+      "retail_sha256": "677453da3fb7c71286d265c05f80afa54ff14dd2cd4fbdaba7c11cd35f3e61cb"
+    },
+    {
+      "tu": "main/SNALoad_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00390088",
+      "size": 308,
+      "compiled_size": 308,
+      "retail_sha256": "13b5634d4387677ce0c0ae80e25064af315d392180b61f6e4b6cdc0b08c0eacc"
+    },
+    {
+      "tu": "main/VID_Drv_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x003901C0",
+      "size": 32,
+      "compiled_size": 32,
+      "retail_sha256": "861e7ff13efad0647d668292c9c791f309195bbeb3257327026bd04fc25fdb10"
+    },
+    {
+      "tu": "main/sndplay",
+      "start": "0x003901E0",
+      "size": 332,
+      "retail_sha256": "ec69820f857fe46724cbf03bbe00d43b79d9aaffc850f97904803efbdeb7ba07"
+    },
+    {
+      "tu": "main/sndtheme",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00390330",
+      "size": 44,
+      "compiled_size": 44,
+      "retail_sha256": "e39ff5cdcb67c7e12da4846769cffceaa48ef665083267157c2d61ef8e57cc20"
+    },
+    {
+      "tu": "main/sndxdwav",
+      "comment": "the JPN source path is 10 bytes shorter",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00390360",
+      "size": 48,
+      "compiled_size": 48,
+      "retail_sha256": "2531e920fbd4808a3180b5bcbb166afbd381258fc7d51064ba06560047cda035"
+    },
+    {
+      "tu": "main/sound3d",
+      "comment": "the JPN source path is 10 bytes shorter",
+      "start": "0x00390390",
+      "size": 308,
+      "compiled_size": 305,
+      "retail_sha256": "1c9006090faab2929102002f72635b5c05f9be4882708bb4e768771013e19839"
+    },
+    {
+      "tu": "main/sndeeldbin",
+      "start": "0x00390590",
+      "size": 56,
+      "retail_sha256": "52a3b85d604d84f5a805195e47ed0f7c81bc1ecd31814e67a16a08145a65e437"
+    },
+    {
+      "tu": "main/sndeetrans",
+      "comment": "the JPN source path is 10 bytes shorter",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x003905C8",
+      "size": 60,
+      "compiled_size": 59,
+      "retail_sha256": "460b2ac8cbb597f40b24282854870b7889a215b9ecdb1c6f488c89870fb07f7c"
+    },
+    {
+      "tu": "main/sndeefile",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00390830",
+      "size": 312,
+      "compiled_size": 312,
+      "retail_sha256": "4227208e801b0b3b8f03049c4dca193cd64a783502876097e1de045bb708d5c1"
+    },
+    {
+      "tu": "main/sndeeadpcmdata",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00390968",
+      "size": 280,
+      "compiled_size": 279,
+      "retail_sha256": "cc0e4cfc7184f1444d1e44f170ceb88b021a350e14f6cc9e50569db7277a70b8"
+    },
+    {
+      "tu": "main/sndeemem",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00390A80",
+      "size": 36,
+      "compiled_size": 35,
+      "retail_sha256": "c4602f768d09ffbbccd6f50dbace504f5f7542a90579f362675cff6a5c280ceb"
+    },
+    {
+      "tu": "main/AGO",
+      "start": "0x00394490",
+      "size": 836,
+      "retail_sha256": "634bfc32e47ab5c9279003eca352285e7b6824744e54258f60ca236ff691c2b9"
+    },
+    {
+      "tu": "main/AI_Proto_part2",
+      "start": "0x003947E0",
+      "size": 192,
+      "retail_sha256": "0e2ab4a3ab7e67c39cb6630a601937c619f93ea45d62f7b31e87d52968bffe7c"
+    },
+    {
+      "tu": "main/DsgMem",
+      "start": "0x003948A0",
+      "size": 128,
+      "retail_sha256": "8c9391be644b6fea97dad1fa480251ab6a1ca091eb45fb816c2e6b3d46f12ae1"
+    },
+    {
+      "tu": "main/WPgraphe",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00394920",
+      "size": 64,
+      "compiled_size": 62,
+      "retail_sha256": "39bce7a99650cc2ea621e7a40639dae877df41fa665ca3eed2e7d02902215cb4"
+    },
+    {
+      "tu": "main/CAM_Proc",
+      "start": "0x00394960",
+      "size": 168,
+      "retail_sha256": "9e2e14bcd5ec1635e94faecd80cda1c70c94f98eb3c3bfd7fbbab37f45b72bf3"
+    },
+    {
+      "tu": "main/Function_part2",
+      "start": "0x00394A10",
+      "size": 1532,
+      "retail_sha256": "9f46dd6d53963f0cf36a4a3e29bf54c271fb975af75bc138dacaae87744b766f"
+    },
+    {
+      "tu": "main/EvalTree_inv",
+      "start": "0x00395010",
+      "size": 40,
+      "retail_sha256": "42f5bc10d05c6c8a114e23c7d8039d3b94d47a941d55a7966b310acc25d210bb"
+    },
+    {
+      "tu": "main/Operator",
+      "start": "0x00395040",
+      "size": 168,
+      "retail_sha256": "36f4f1496b9f3e62c849d9f48117124e72a888c429b124e8f1f2adbd2f3deb27"
+    },
+    {
+      "tu": "main/Procedur",
+      "start": "0x003950F0",
+      "size": 2552,
+      "retail_sha256": "3ec6b7ef861d31d60540dfad8b46ca5a10b79b0ea0e5bae9a48740d0aec7ebc4"
+    },
+    {
+      "tu": "main/WParc",
+      "start": "0x00395AF0",
+      "size": 24,
+      "retail_sha256": "1ba0a7cacef658df0422de3a8c83c8238606c7c74f5750d49dfb97f8f21e0ba4"
+    },
+    {
+      "tu": "main/CAM_Act",
+      "start": "0x00395B10",
+      "size": 32,
+      "retail_sha256": "1232dc183c5f4db5f76082adaef7e914d2082ee55a59225f67071bc19d19d57a"
+    },
+    {
+      "tu": "main/CAM_Base",
+      "start": "0x00395B30",
+      "size": 24,
+      "retail_sha256": "5899143838a7eff79bf8004379fef8a8b1534baafcc447a7cd77004c27b11ad9"
+    },
+    {
+      "tu": "main/CAM_Cond",
+      "start": "0x00395B50",
+      "size": 84,
+      "retail_sha256": "0f266ea65e3fa480189ce2254d707c430a1919500861c8c9c9d912ce1b9fcbd0"
+    },
+    {
+      "tu": "main/CAM_Fnct",
+      "start": "0x00395BB0",
+      "size": 80,
+      "retail_sha256": "2e8dcb9a20e8f2d7b69e1835fb225e9806b6bf3918f1ce8667ba9b082022be53"
+    },
+    {
+      "tu": "main/Cond",
+      "start": "0x00395C00",
+      "size": 356,
+      "retail_sha256": "42bf73484f388aa1c04ffc3f2f81118fd673b1fcc7daa35bfb502b5c6be8fb02"
+    },
+    {
+      "tu": "main/Demos",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00395D78",
+      "size": 12,
+      "compiled_size": 10,
+      "retail_sha256": "4985cdbfd8e5bc94085d49733080e4d15730ec00cc2934b986404856e826834f"
+    },
+    {
+      "tu": "main/FMN",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00395D88",
+      "size": 416,
+      "compiled_size": 414,
+      "retail_sha256": "0d689c45aa40e726d1f19b00d30ee3721c666997a2aefc6e12081f36c6c1dd0a"
+    },
+    {
+      "tu": "main/FMN_SCE_CD",
+      "comment": "no trace strings in the Japanese build: only \"\\\\GAME\\\\%s\" is left",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00396060",
+      "size": 12,
+      "compiled_size": 9,
+      "retail_sha256": "6d48cf5cf84e67d61e05b49d3418661b76168f5d1074ca35424eded3964610fc"
+    },
+    {
+      "tu": "main/Collisio",
+      "start": "0x00396070",
+      "size": 24,
+      "retail_sha256": "b74a305ca2455b8c58b170b4cf9abba2142716ee6f639ff61f5bd8e6a03e76d5"
+    },
+    {
+      "tu": "main/SNAReloc_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x00396088",
+      "size": 104,
+      "compiled_size": 104,
+      "retail_sha256": "6a374c4459f2a6771bcb7621e5d9a81eea08c23dbcf7749eae623a6cdb147117"
+    },
+    {
+      "tu": "main/VID_Draw_inv",
+      "section": ".rodata",
+      "kind": "strings",
+      "start": "0x003960F0",
+      "size": 48,
+      "compiled_size": 45,
+      "retail_sha256": "400be62a0d55f7d9bf3e51deecd0f79b98594aea5091f709dd039fc07a645496"
+    },
+    {
+      "tu": "main/Engine_part2",
+      "comment": "the memory card screens",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398998",
+      "size": 40,
+      "compiled_size": 40,
+      "retail_sha256": "354047476e8fc4361af4121983e2daf5d74e595e8464d424c508425b76b174d7"
+    },
+    {
+      "tu": "main/Micros",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398A08",
+      "size": 24,
+      "compiled_size": 24,
+      "retail_sha256": "0b270a0ec267d1c7a379ab11c515a809ba32b3ae1f1aaad55b1f312a6fc0aade"
+    },
+    {
+      "tu": "main/TextFrmt",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398A50",
+      "size": 4,
+      "compiled_size": 2,
+      "retail_sha256": "4d70f4a881c72812c075e9727da84e0cb9b771859100d10815cc6f9a502818e2"
+    },
+    {
+      "tu": "main/GamOpt",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398A98",
+      "size": 16,
+      "compiled_size": 14,
+      "retail_sha256": "ef36e49505a4a5ba97fbba93b1d2cc9cc4416ece422dd72c62391d105e99adb1"
+    },
+    {
+      "tu": "main/Basic",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398AC0",
+      "size": 28,
+      "compiled_size": 26,
+      "retail_sha256": "e1bdc8c3f724a5e05750c613cb8f017d6192720865dca1a5add688e7e56f16c5"
+    },
+    {
+      "tu": "main/rw3_api_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398BE0",
+      "size": 4,
+      "compiled_size": 4,
+      "retail_sha256": "c728235fa76202448d3fc3e9180a0deed24f91a83afe73ddec584ad4453d9615"
+    },
+    {
+      "tu": "main/rw3_file_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398BF0",
+      "size": 20,
+      "compiled_size": 18,
+      "retail_sha256": "068555bdeb01f5c60d3d987d5dfbb257f0aba948179df4363b515d3981b63780"
+    },
+    {
+      "tu": "main/VID_Logo_inv",
+      "comment": "the boot movie player's small data",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398C60",
+      "size": 184,
+      "compiled_size": 184,
+      "retail_sha256": "99275444255c7f1708343127f42c3997b7beb57fe8fe29a1b6e2ddd126b27d5f"
+    },
+    {
+      "tu": "main/mcmngr",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398D48",
+      "size": 32,
+      "compiled_size": 29,
+      "retail_sha256": "270033acdc06dd9ade9ba9cc03ca2eac6eb629d8fb8ab46b48c523f50bb61789"
+    },
+    {
+      "tu": "main/PS2Boot_inv",
+      "comment": "no \"libsd\" in the Japanese build",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398D78",
+      "size": 40,
+      "compiled_size": 39,
+      "retail_sha256": "b1ce29c5cdeba2c55151302036d62ec4a83d550a29a68e37a9294b63e32be0b9"
+    },
+    {
+      "tu": "main/GamSave",
+      "comment": "JPN adds the \"NONAME\", \"NOCOMM\" and \"\" literals; \"%08u\" became \"%028u\"",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398DE8",
+      "size": 40,
+      "compiled_size": 38,
+      "retail_sha256": "4e94db2d3bd9acdcd2089fbd569b519401a0eee1b016814dcb962f0cfbb76309"
+    },
+    {
+      "tu": "main/fade",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398E90",
+      "size": 8,
+      "compiled_size": 7,
+      "retail_sha256": "7521c6be4a02a39b88c99376c6f36c38194593ecd2e865d25e495a8db4295474"
+    },
+    {
+      "tu": "main/rw3_ato_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398EC0",
+      "size": 16,
+      "compiled_size": 16,
+      "retail_sha256": "e4740b67f90ed7b41b2f80e1b3b6af2b58db376864e2641f87e30d6df6d80b76"
+    },
+    {
+      "tu": "main/rw3_lights_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398F18",
+      "size": 28,
+      "compiled_size": 28,
+      "retail_sha256": "616298280f52a44863fbc5fb5e5fd15e0223360ad2f4d197ff528b85eeb4dbab"
+    },
+    {
+      "tu": "main/Vignette",
+      "comment": "the Japanese logo fades",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398FA8",
+      "size": 12,
+      "compiled_size": 11,
+      "retail_sha256": "5ab406493d1c1ccdf3f101432df8939e23592a2446d4b042f65f1a69acfa71d0"
+    },
+    {
+      "tu": "main/SNALoad_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00398FF8",
+      "size": 48,
+      "compiled_size": 46,
+      "retail_sha256": "0c183953632a5108875e6ab99a039d5a4dff4b5158721abf1ad8d90de6e77067"
+    },
+    {
+      "tu": "main/VID_Drv_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399080",
+      "size": 24,
+      "compiled_size": 23,
+      "retail_sha256": "c65a58d31bc5ab52ab76c63521f2b8e1bfad4b4f35d2abdbbc20854f8730d627"
+    },
+    {
+      "tu": "main/sndplay",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x003990A8",
+      "size": 4,
+      "compiled_size": 1,
+      "retail_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "tu": "main/sndseq2",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x003990B0",
+      "size": 4,
+      "compiled_size": 1,
+      "retail_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "tu": "main/sndxd",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x003990E8",
+      "size": 4,
+      "compiled_size": 1,
+      "retail_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "tu": "main/sound3d",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399120",
+      "size": 8,
+      "compiled_size": 8,
+      "retail_sha256": "d0af1b5398ef0380d319243183a71fb0e4e7cd17650f37090ca657088ff9e9de"
+    },
+    {
+      "tu": "main/sndeeldbin",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399140",
+      "size": 28,
+      "compiled_size": 28,
+      "retail_sha256": "7257251f89fafeca938589ce49bd934bde63fd619afe7d85fb56cf20327ec415"
+    },
+    {
+      "tu": "main/sndeewav",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399178",
+      "size": 8,
+      "compiled_size": 5,
+      "retail_sha256": "469e8239b0529718ccddb2a2081dbe1ee9c79fe999e525a12ebb28163f158068"
+    },
+    {
+      "tu": "main/AGO",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x003995A0",
+      "size": 4,
+      "compiled_size": 4,
+      "retail_sha256": "15a94f0cf348f8671a43dff217a26e50f033d17cbbc5293515b694bf4facc5df"
+    },
+    {
+      "tu": "main/WPgraphe",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x003995B8",
+      "size": 4,
+      "compiled_size": 2,
+      "retail_sha256": "c31425b44a7ed682a3356bf6820141e1584a15c43b6d6793f552e5d4621586f7"
+    },
+    {
+      "tu": "main/Function_part2",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x003995E0",
+      "size": 24,
+      "compiled_size": 21,
+      "retail_sha256": "17c9ab3e0256e12b6683b07cc0730c97748a66c17d2a011fd26fa4fdba27b108"
+    },
+    {
+      "tu": "main/EvalTree_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399610",
+      "size": 20,
+      "compiled_size": 18,
+      "retail_sha256": "0dd0cf1769a1cdf1378cde4d655bc482d106d373be130e426b4a16d4342279be"
+    },
+    {
+      "tu": "main/Procedur",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399648",
+      "size": 4,
+      "compiled_size": 3,
+      "retail_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445"
+    },
+    {
+      "tu": "main/Demos",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x003996D8",
+      "size": 4,
+      "compiled_size": 1,
+      "retail_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "tu": "main/FMN",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399708",
+      "size": 8,
+      "compiled_size": 6,
+      "retail_sha256": "eadc0bde6ceac603313325a65fd7b3ba34ec4fa8952c46607c5ad2cc53c7f2fe"
+    },
+    {
+      "tu": "main/FMN_SCE_CD",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399718",
+      "size": 4,
+      "compiled_size": 3,
+      "retail_sha256": "ef4ca220102523d3cb7b2092615589a6ba65a12e8e2d5db031475198fc66e795"
+    },
+    {
+      "tu": "main/SNAReloc_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399720",
+      "size": 24,
+      "compiled_size": 21,
+      "retail_sha256": "a047543348497fef49cc68505fb98fef4094c57766f176876695ccb3d8cce271"
+    },
+    {
+      "tu": "main/VID_Play_inv",
+      "section": ".sdata",
+      "kind": "strings",
+      "start": "0x00399748",
+      "size": 8,
+      "compiled_size": 8,
+      "retail_sha256": "c973c62f125a403303582dd005e0300bfb00a9a841efce5c6d334e053636ff4e"
+    }
+  ]
+}

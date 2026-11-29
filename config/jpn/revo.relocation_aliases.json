@@ -1,0 +1,1562 @@
+{
+  "schema_version": 1,
+  "aliases": {
+    "D_00392898": {
+      "address": "0x00398018"
+    },
+    "D_0039289C": {
+      "address": "0x0039801C"
+    },
+    "D_003928A4": {
+      "address": "0x00398024"
+    },
+    "D_003928A8": {
+      "address": "0x00398028"
+    },
+    "D_0012BA48": {
+      "address": "0x0012BCC0"
+    },
+    "D_0010A970": {
+      "address": "0x0010ABE8"
+    },
+    "D_00192390": {
+      "address": "0x00195C48"
+    },
+    "D_001656B0": {
+      "address": "0x0016A430"
+    },
+    "PLA_g_ulCurrentPosInSupObjHeap": {
+      "address": "0x00399784"
+    },
+    "inv_bDetectIsBox": {
+      "address": "0x003997D0"
+    },
+    "inv_bDetectBoundsHit": {
+      "address": "0x003997D1"
+    },
+    "GLI_g_bSaveFog": {
+      "address": "0x00398B18"
+    },
+    "inv_GLI_savedFogEnabled": {
+      "address": "0x00399948"
+    },
+    "GLI_g_stSaveFog": {
+      "address": "0x0025DA28"
+    },
+    "GLI_stFogColor": {
+      "address": "0x0025DA18"
+    },
+    "inv_GLI_fogRecordIndex": {
+      "address": "0x00398AFC"
+    },
+    "inv_GLI_currentFogRecord": {
+      "address": "0x00398B00"
+    },
+    "inv_GLI_fogRecordRing": {
+      "address": "0x0025D478"
+    },
+    "inv_IPT_disabledDeviceMask": {
+      "address": "0x00398C1C"
+    },
+    "inv_IPT_keyNameTable": {
+      "address": "0x00398C20"
+    },
+    "IPT_g_hNextParameter": {
+      "address": "0x00398C10"
+    },
+    "inv_IPT_keywordDispatchTable": {
+      "address": "0x00335D90"
+    },
+    "gs_CurrentNumberOfLightInViewport": {
+      "address": "0x00398B30"
+    },
+    "gs_aDEF_p_CurrentListOfLight": {
+      "address": "0x002733B8"
+    },
+    "HIE_g_lNbMatrixInStack": {
+      "address": "0x00398E24"
+    },
+    "HIE_g_a_hMatrixStack": {
+      "address": "0x0035A9C8"
+    },
+    "g_xFixIndex": {
+      "address": "0x00398E20"
+    },
+    "gd_hFixSPO": {
+      "address": "0x0035A8C8"
+    },
+    "inv_PS2_timer0OverflowCount": {
+      "address": "0x00398E58"
+    },
+    "inv_PS2_lastTimer0Value": {
+      "address": "0x00398E68"
+    },
+    "inv_GAM_firstLevelName": {
+      "address": "0x00258A04"
+    },
+    "inv_GAM_currentLevelName": {
+      "address": "0x00257631"
+    },
+    "inv_GAM_nextLevelName": {
+      "address": "0x0025764F"
+    },
+    "inv_TXT_currentLanguageId": {
+      "address": "0x00258A28"
+    },
+    "inv_TXT_resolutionName": {
+      "address": "0x003F1C50"
+    },
+    "inv_SHW_clipLeft": {
+      "address": "0x00398DA8"
+    },
+    "inv_SHW_clipRight": {
+      "address": "0x00398DAC"
+    },
+    "inv_SHW_clipBottom": {
+      "address": "0x00398DB0"
+    },
+    "inv_SHW_clipTop": {
+      "address": "0x00398DB4"
+    },
+    "inv_SHW_clipNear": {
+      "address": "0x00398DB8"
+    },
+    "g_xIndexOfShadow": {
+      "address": "0x00398DA0"
+    },
+    "inv_SHW_projectionQueue": {
+      "address": "0x00336738"
+    },
+    "inv_MPEG_decoder": {
+      "address": "0x0038C540"
+    },
+    "inv_MPEG_decoderWorkBuffer": {
+      "address": "0x004020C0"
+    },
+    "inv_MPEG_pictureBuffer": {
+      "address": "0x003F20C0"
+    },
+    "inv_MPEG_bitstreamBuffer": {
+      "address": "0x00399758"
+    },
+    "inv_MPEG_bitstreamSize": {
+      "address": "0x0039975C"
+    },
+    "inv_MPEG_videoRaster": {
+      "address": "0x0039973C"
+    },
+    "inv_MPEG_semaphoreId": {
+      "address": "0x003997DC"
+    },
+    "inv_MPEG_threadId": {
+      "address": "0x003997E0"
+    },
+    "inv_MPEG_interruptHandlerId": {
+      "address": "0x003997E4"
+    },
+    "inv_MPEG_threadStack": {
+      "address": "0x003D9970"
+    },
+    "inv_MPEG_gsDoubleBuffer": {
+      "address": "0x0037DA50"
+    },
+    "inv_FMN_virtualFileTable": {
+      "address": "0x0038C368"
+    },
+    "inv_FMN_virtualPathBuffer": {
+      "address": "0x003F1C90"
+    },
+    "inv_FMN_realPathBuffer": {
+      "address": "0x003F1E90"
+    },
+    "inv_FMN_pathCharacterFlags": {
+      "address": "0x00396FE1"
+    },
+    "inv_SND_moduleObjectSoundType": {
+      "address": "0x00398A24"
+    },
+    "inv_SND_sxdMicroCount": {
+      "address": "0x003997F8"
+    },
+    "inv_SND_memoryPool": {
+      "address": "0x003E7870"
+    },
+    "inv_SND_optionsManager": {
+      "address": "0x003DE3A8"
+    },
+    "inv_SND_backManager": {
+      "address": "0x003E74E8"
+    },
+    "inv_SND_bankFilenameBuffer": {
+      "address": "0x003D9950"
+    },
+    "g_hCurrentSuperObjPerso": {
+      "address": "0x00399640"
+    },
+    "CAM_g_stCameraConstants": {
+      "address": "0x00259308"
+    },
+    "CAM_g_stCopyCameraConstants": {
+      "address": "0x00259388"
+    },
+    "inv_MEM_defaultHeap": {
+      "address": "0x00398E78"
+    },
+    "inv_MEM_allocateCallback": {
+      "address": "0x00398E7C"
+    },
+    "inv_MEM_resizeCallback": {
+      "address": "0x00398E80"
+    },
+    "inv_MEM_releaseCallback": {
+      "address": "0x00398E84"
+    },
+    "inv_MEM_moveCallback": {
+      "address": "0x00398E88"
+    },
+    "g_stIndexMicrosList": {
+      "address": "0x00259408"
+    },
+    "inv_SAV_currentPlayerName": {
+      "address": "0x0034F8CD"
+    },
+    "inv_SAV_currentSlotIndex": {
+      "address": "0x0034F8C8"
+    },
+    "inv_SAV_currentSaveComment": {
+      "address": "0x0034F8DE"
+    },
+    "inv_SAV_currentGameDuration": {
+      "address": "0x0034F8C0"
+    },
+    "inv_GLI_lensFlareReference": {
+      "address": "0x00398B5C"
+    },
+    "a3_lSinEffectFreqMesh": {
+      "address": "0x00274610"
+    },
+    "a3_xSinEffectBaseMesh": {
+      "address": "0x00274600"
+    },
+    "a3_xSinEffectBaseMeshSaved": {
+      "address": "0x00274640"
+    },
+    "a3_lSinEffectFreqMeshSaved": {
+      "address": "0x00274650"
+    },
+    "inv_GLI_savedRenderFlags": {
+      "address": "0x00398B64"
+    },
+    "GLI_gsIsInit": {
+      "address": "0x00398B1C"
+    },
+    "inv_GLI_secondaryCamera": {
+      "address": "0x00398BD0"
+    },
+    "inv_SHW_cameras128": {
+      "address": "0x00398FC4"
+    },
+    "inv_SHW_rasters128": {
+      "address": "0x00398FC8"
+    },
+    "inv_SHW_cameraCount128": {
+      "address": "0x00398FCC"
+    },
+    "inv_SHW_cameraIndex128": {
+      "address": "0x00398FD0"
+    },
+    "inv_SHW_cameras64": {
+      "address": "0x00398FD4"
+    },
+    "inv_SHW_rasters64": {
+      "address": "0x00398FD8"
+    },
+    "inv_SHW_cameraCount64": {
+      "address": "0x00398FDC"
+    },
+    "inv_SHW_cameraIndex64": {
+      "address": "0x00398FE0"
+    },
+    "inv_SHW_queuedFrames": {
+      "address": "0x00375270"
+    },
+    "inv_SHW_queuedAtomicCount": {
+      "address": "0x00398FE4"
+    },
+    "inv_SHW_queuedAtomics": {
+      "address": "0x003750E0"
+    },
+    "inv_SHW_materialColor": {
+      "address": "0x00398FC0"
+    },
+    "inv_GLI_preparedRectangleVertices": {
+      "address": "0x00375550"
+    },
+    "inv_RW3_levelClump": {
+      "address": "0x00398E9C"
+    },
+    "inv_GLI_vertex2DCount": {
+      "address": "0x00398BA4"
+    },
+    "inv_GLI_primaryCamera": {
+      "address": "0x00398BCC"
+    },
+    "inv_GLI_vertices2D": {
+      "address": "0x00334FA0"
+    },
+    "inv_GAM_levelNumber": {
+      "address": "0x002589E6"
+    },
+    "inv_GAM_formattedLevelName": {
+      "address": "0x0039A7A0"
+    },
+    "inv_GAM_previousSector": {
+      "address": "0x003989DC"
+    },
+    "inv_SND_lastFreeAdpcmVoiceCount": {
+      "address": "0x0039919C"
+    },
+    "inv_TXT_textTableState": {
+      "address": "0x00259428"
+    },
+    "D_00393360": {
+      "address": "0x00398AF8"
+    },
+    "D_00393380": {
+      "address": "0x00398B18"
+    },
+    "D_003940C8": {
+      "address": "0x00399948"
+    },
+    "flt_2588A8": {
+      "address": "0x0025DA28"
+    },
+    "qword_258898": {
+      "address": "0x0025DA18"
+    },
+    "D_00393364": {
+      "address": "0x00398AFC"
+    },
+    "D_00393368": {
+      "address": "0x00398B00"
+    },
+    "unk_2582F8": {
+      "address": "0x0025D478"
+    },
+    "D_00393484": {
+      "address": "0x00398C1C"
+    },
+    "D_00393488": {
+      "address": "0x00398C20"
+    },
+    "dword_330BD0": {
+      "address": "0x00335D50"
+    },
+    "D_00393474": {
+      "address": "0x00398C0C"
+    },
+    "D_00393478": {
+      "address": "0x00398C10"
+    },
+    "off_330C10": {
+      "address": "0x00335D90"
+    },
+    "byte_26E2B8": {
+      "address": "0x00273438"
+    },
+    "D_00393398": {
+      "address": "0x00398B30"
+    },
+    "dword_26E238": {
+      "address": "0x002733B8"
+    },
+    "D_003935C4": {
+      "address": "0x00398E24"
+    },
+    "dword_3556C8": {
+      "address": "0x0035A9C8"
+    },
+    "D_003935C0": {
+      "address": "0x00398E20"
+    },
+    "dword_3555C8": {
+      "address": "0x0035A8C8"
+    },
+    "D_003935E8": {
+      "address": "0x00398E48"
+    },
+    "D_003935F8": {
+      "address": "0x00398E58"
+    },
+    "D_00393608": {
+      "address": "0x00398E68"
+    },
+    "unk_253884": {
+      "address": "0x00258A04"
+    },
+    "unk_2524B1": {
+      "address": "0x00257631"
+    },
+    "byte_2524CF": {
+      "address": "0x0025764F"
+    },
+    "byte_2538A8": {
+      "address": "0x00258A28"
+    },
+    "unk_3EBED0": {
+      "address": "0x003F1C50"
+    },
+    "D_00393354": {
+      "address": "0x00398AEC"
+    },
+    "D_0039343C": {
+      "address": "0x00398BD4"
+    },
+    "D_00393440": {
+      "address": "0x00398BD8"
+    },
+    "D_00393444": {
+      "address": "0x00398BDC"
+    },
+    "D_00393430": {
+      "address": "0x00398BC8"
+    },
+    "D_00393558": {
+      "address": "0x00398DA8"
+    },
+    "D_0039355C": {
+      "address": "0x00398DAC"
+    },
+    "D_00393560": {
+      "address": "0x00398DB0"
+    },
+    "D_00393564": {
+      "address": "0x00398DB4"
+    },
+    "D_00393568": {
+      "address": "0x00398DB8"
+    },
+    "D_00393550": {
+      "address": "0x00398DA0"
+    },
+    "unk_331458": {
+      "address": "0x00336738"
+    },
+    "dword_387170": {
+      "address": "0x0038C540"
+    },
+    "unk_3FC340": {
+      "address": "0x004020C0"
+    },
+    "unk_3EC340": {
+      "address": "0x003F20C0"
+    },
+    "D_00393EE8": {
+      "address": "0x00399758"
+    },
+    "D_00393EEC": {
+      "address": "0x0039975C"
+    },
+    "D_00393ECC": {
+      "address": "0x0039973C"
+    },
+    "D_00393F5C": {
+      "address": "0x003997DC"
+    },
+    "D_00393F60": {
+      "address": "0x003997E0"
+    },
+    "D_00393F64": {
+      "address": "0x003997E4"
+    },
+    "unk_3D4080": {
+      "address": "0x003D9970"
+    },
+    "unk_378750": {
+      "address": "0x0037DA50"
+    },
+    "unk_386F98": {
+      "address": "0x0038C368"
+    },
+    "unk_3EBF10": {
+      "address": "0x003F1C90"
+    },
+    "unk_3EC110": {
+      "address": "0x003F1E90"
+    },
+    "byte_391821": {
+      "address": "0x00396FE1"
+    },
+    "D_00393288": {
+      "address": "0x00398A20"
+    },
+    "D_0039328C": {
+      "address": "0x00398A24"
+    },
+    "D_00393298": {
+      "address": "0x00398A30"
+    },
+    "D_003932A0": {
+      "address": "0x00398A38"
+    },
+    "D_003932A8": {
+      "address": "0x00398A40"
+    },
+    "D_00393F68": {
+      "address": "0x003997FC"
+    },
+    "D_00393844": {
+      "address": "0x00399104"
+    },
+    "D_0039383C": {
+      "address": "0x003990FC"
+    },
+    "D_00393840": {
+      "address": "0x00399100"
+    },
+    "D_00393850": {
+      "address": "0x00399110"
+    },
+    "D_003938AC": {
+      "address": "0x0039916C"
+    },
+    "D_00393928": {
+      "address": "0x00399180"
+    },
+    "D_00393F84": {
+      "address": "0x003997F8"
+    },
+    "dword_3716A8": {
+      "address": "0x003769A8"
+    },
+    "dword_3E1F70": {
+      "address": "0x003E7870"
+    },
+    "dword_3D8110": {
+      "address": "0x003DE3A8"
+    },
+    "unk_3E1B28": {
+      "address": "0x003E74E8"
+    },
+    "dword_3E1B00": {
+      "address": "0x003E7400"
+    },
+    "D_00393874": {
+      "address": "0x00399134"
+    },
+    "D_00393878": {
+      "address": "0x00399138"
+    },
+    "unk_3D4060": {
+      "address": "0x003D9950"
+    },
+    "D_00393EF4": {
+      "address": "0x00399764"
+    },
+    "D_00393DD0": {
+      "address": "0x00399640"
+    },
+    "D_00393DCC": {
+      "address": "0x0039963C"
+    },
+    "unk_383FE0": {
+      "address": "0x003893A8"
+    },
+    "D_00393DE8": {
+      "address": "0x00399658"
+    },
+    "dword_3840A8": {
+      "address": "0x00389470"
+    },
+    "dword_3840D0": {
+      "address": "0x00389498"
+    },
+    "dword_384058": {
+      "address": "0x00389420"
+    },
+    "dword_384080": {
+      "address": "0x00389448"
+    },
+    "flt_254188": {
+      "address": "0x00259308"
+    },
+    "unk_254208": {
+      "address": "0x00259388"
+    },
+    "D_00393618": {
+      "address": "0x00398E78"
+    },
+    "D_0039361C": {
+      "address": "0x00398E7C"
+    },
+    "D_00393620": {
+      "address": "0x00398E80"
+    },
+    "D_00393624": {
+      "address": "0x00398E84"
+    },
+    "D_00393628": {
+      "address": "0x00398E88"
+    },
+    "dword_254288": {
+      "address": "0x00259408"
+    },
+    "D_0034A5CB": {
+      "address": "0x0034F8CD"
+    },
+    "qword_34A5C8": {
+      "address": "0x0034F8C8"
+    },
+    "D_0034A5DC": {
+      "address": "0x0034F8DE"
+    },
+    "qword_34A5C0": {
+      "address": "0x0034F8C0"
+    },
+    "D_003933C4": {
+      "address": "0x00398B5C"
+    },
+    "D_003933E1": {
+      "address": "0x00398B79"
+    },
+    "flt_26F490": {
+      "address": "0x00274610"
+    },
+    "flt_26F510": {
+      "address": "0x00274690"
+    },
+    "flt_26F500": {
+      "address": "0x00274680"
+    },
+    "qword_26F4A0": {
+      "address": "0x00274620"
+    },
+    "flt_26F480": {
+      "address": "0x00274600"
+    },
+    "unk_26F4C0": {
+      "address": "0x00274640"
+    },
+    "unk_26F4D0": {
+      "address": "0x00274650"
+    },
+    "D_003933CC": {
+      "address": "0x00398B64"
+    },
+    "D_00393384": {
+      "address": "0x00398B1C"
+    },
+    "D_00393438": {
+      "address": "0x00398BD0"
+    },
+    "D_003936DC": {
+      "address": "0x00398F3C"
+    },
+    "D_00393754": {
+      "address": "0x00398FC4"
+    },
+    "D_00393758": {
+      "address": "0x00398FC8"
+    },
+    "D_0039375C": {
+      "address": "0x00398FCC"
+    },
+    "D_00393760": {
+      "address": "0x00398FD0"
+    },
+    "D_00393764": {
+      "address": "0x00398FD4"
+    },
+    "D_00393768": {
+      "address": "0x00398FD8"
+    },
+    "D_0039376C": {
+      "address": "0x00398FDC"
+    },
+    "D_00393770": {
+      "address": "0x00398FE0"
+    },
+    "unk_36FF70": {
+      "address": "0x00375270"
+    },
+    "D_00393774": {
+      "address": "0x00398FE4"
+    },
+    "dword_36FDE0": {
+      "address": "0x003750E0"
+    },
+    "D_00393750": {
+      "address": "0x00398FC0"
+    },
+    "unk_370100": {
+      "address": "0x00375400"
+    },
+    "flt_370250": {
+      "address": "0x00375550"
+    },
+    "D_0039363C": {
+      "address": "0x00398E9C"
+    },
+    "D_0039340C": {
+      "address": "0x00398BA4"
+    },
+    "D_00393434": {
+      "address": "0x00398BCC"
+    },
+    "unk_32FE20": {
+      "address": "0x00334FA0"
+    },
+    "D_00393320": {
+      "address": "0x00398AB8"
+    },
+    "unk_253866": {
+      "address": "0x002589E6"
+    },
+    "unk_394EA8": {
+      "address": "0x0039A7A0"
+    },
+    "D_00393358": {
+      "address": "0x00398AF0"
+    },
+    "D_00393234": {
+      "address": "0x003989DC"
+    },
+    "D_00393228": {
+      "address": "0x003989D0"
+    },
+    "D_0039392C": {
+      "address": "0x0039919C"
+    },
+    "dword_253940": {
+      "address": "0x00258AC0"
+    },
+    "D_00393D60": {
+      "address": "0x003995D0"
+    },
+    "D_00393D64": {
+      "address": "0x003995D4"
+    },
+    "D_00393E3C": {
+      "address": "0x003996AC"
+    },
+    "byte_2542A8": {
+      "address": "0x00259428"
+    },
+    "D_00392AA4": {
+      "address": "0x00398224"
+    },
+    "D_00392AA8": {
+      "address": "0x00398228"
+    },
+    "inv_bPickIsBox": {
+      "address": "0x003997BC"
+    },
+    "inv_bPickBoundsHit": {
+      "address": "0x003997BD"
+    },
+    "inv_SND_stCmdInterface": {
+      "address": "0x00399188"
+    },
+    "D_00393904": {
+      "address": "0x0039918C"
+    },
+    "g_a_pfnDynamicFunction": {
+      "address": "0x003989F0"
+    },
+    "gcGlobAleat": {
+      "address": "0x003989F8"
+    },
+    "GlobalLoopInit": {
+      "address": "0x003894C0"
+    },
+    "g_a_hPersoInZone": {
+      "address": "0x003894E8"
+    },
+    "cRefAxisIsAlreadyComputed": {
+      "address": "0x00399669"
+    },
+    "SAI_g_stInternalStructure": {
+      "address": "0x00398DD8"
+    },
+    "D_00393248": {
+      "address": "0x003989F0"
+    },
+    "D_00393250": {
+      "address": "0x003989F8"
+    },
+    "dword_3840F8": {
+      "address": "0x003894C0"
+    },
+    "unk_384120": {
+      "address": "0x003894E8"
+    },
+    "D_00393DF9": {
+      "address": "0x00399669"
+    },
+    "D_00393588": {
+      "address": "0x00398DD8"
+    },
+    "g_stAlways": {
+      "address": "0x00257610"
+    },
+    "inv_ALW_h_LstAlwaysModel": {
+      "address": "0x00257614"
+    },
+    "dword_252490": {
+      "address": "0x00257610"
+    },
+    "dword_252494": {
+      "address": "0x00257614"
+    },
+    "g_ulNumberOfAgos": {
+      "address": "0x00399540"
+    },
+    "g_ffFrameTime": {
+      "address": "0x0039956C"
+    },
+    "g_ffLastFrameTime": {
+      "address": "0x00399570"
+    },
+    "g_fTimeDifference": {
+      "address": "0x00399574"
+    },
+    "AGO_g_OddFrame": {
+      "address": "0x00399544"
+    },
+    "LastFrozen": {
+      "address": "0x00399580"
+    },
+    "g_bInGameMenu": {
+      "address": "0x0039965D"
+    },
+    "g_bUsingMapMondeAGOs": {
+      "address": "0x00399560"
+    },
+    "g_NumberOfZeldaAgos": {
+      "address": "0x00399578"
+    },
+    "g_AGO": {
+      "address": "0x0037ED10"
+    },
+    "D_00393CD0": {
+      "address": "0x00399540"
+    },
+    "D_00393CFC": {
+      "address": "0x0039956C"
+    },
+    "D_00393D00": {
+      "address": "0x00399570"
+    },
+    "D_00393D04": {
+      "address": "0x00399574"
+    },
+    "D_00393CD4": {
+      "address": "0x00399544"
+    },
+    "D_00393D10": {
+      "address": "0x00399580"
+    },
+    "D_00393DED": {
+      "address": "0x0039965D"
+    },
+    "D_00393CF0": {
+      "address": "0x00399560"
+    },
+    "D_00393D08": {
+      "address": "0x00399578"
+    },
+    "dword_379950": {
+      "address": "0x0037ED10"
+    },
+    "g_stReport": {
+      "address": "0x003362D0"
+    },
+    "dword_331150": {
+      "address": "0x003362D0"
+    },
+    "gs_bSceMcOpIsSuccessful": {
+      "address": "0x00398D40"
+    },
+    "D_003934E8": {
+      "address": "0x00398D40"
+    },
+    "cCanTestStatic": {
+      "address": "0x003995CA"
+    },
+    "D_00393D5A": {
+      "address": "0x003995CA"
+    },
+    "cNoDynChangeTheta": {
+      "address": "0x0039966A"
+    },
+    "D_00393DFA": {
+      "address": "0x0039966A"
+    },
+    "HIE_gs_lCurrentFrame": {
+      "address": "0x00398E30"
+    },
+    "D_003935D0": {
+      "address": "0x00398E30"
+    },
+    "OffsetObjectTable": {
+      "address": "0x00398A48"
+    },
+    "D_003932B0": {
+      "address": "0x00398A48"
+    },
+    "g_ucNRule": {
+      "address": "0x003995B4"
+    },
+    "D_00393D44": {
+      "address": "0x003995B4"
+    },
+    "stExtendDatas4Ray": {
+      "address": "0x00389560"
+    },
+    "dword_384198": {
+      "address": "0x00389560"
+    },
+    "gs_fCoefOfMultiplicationForAnimatedTexture": {
+      "address": "0x00398B38"
+    },
+    "D_003933A0": {
+      "address": "0x00398B38"
+    },
+    "g_ucUseDefaultActionReturn": {
+      "address": "0x0039965F"
+    },
+    "D_00393DEF": {
+      "address": "0x0039965F"
+    },
+    "g_ucNewActionReturn": {
+      "address": "0x0039965E"
+    },
+    "D_00393DEE": {
+      "address": "0x0039965E"
+    },
+    "g_bBeginMapSoundEventFlag": {
+      "address": "0x003989FC"
+    },
+    "D_00393258": {
+      "address": "0x003989FC"
+    },
+    "GLI_cGlobalFogIsOn": {
+      "address": "0x00398AF8"
+    },
+    "g_lSoundObjectTypeMusic": {
+      "address": "0x00398A34"
+    },
+    "D_0039329C": {
+      "address": "0x00398A34"
+    },
+    "bSomethingDone": {
+      "address": "0x003995B5"
+    },
+    "D_00393D45": {
+      "address": "0x003995B5"
+    },
+    "TFMT_ga_ulNbScale": {
+      "address": "0x00398A4C"
+    },
+    "D_003932B4": {
+      "address": "0x00398A4C"
+    },
+    "TFMT_ga_fLetterScale": {
+      "address": "0x00259240"
+    },
+    "flt_2540C0": {
+      "address": "0x00259240"
+    },
+    "TFMT_ga_fLetterSpacing": {
+      "address": "0x00258E40"
+    },
+    "flt_253CC0": {
+      "address": "0x00258E40"
+    },
+    "ucIsInSchedule": {
+      "address": "0x003995A9"
+    },
+    "D_00393D39": {
+      "address": "0x003995A9"
+    },
+    "g_p_stIntelligence": {
+      "address": "0x003995B0"
+    },
+    "D_00393D40": {
+      "address": "0x003995B0"
+    },
+    "guw_NbVectorArrayCpt": {
+      "address": "0x003995C8"
+    },
+    "D_00393D58": {
+      "address": "0x003995C8"
+    },
+    "IPT_g_ulSequenceAnalyseNumber": {
+      "address": "0x00398C14"
+    },
+    "ga_pstBlockEventSlotMemory": {
+      "address": "0x00258AC0"
+    },
+    "g_bHighSpeed": {
+      "address": "0x00398C40"
+    },
+    "D_003934A8": {
+      "address": "0x00398C40"
+    },
+    "g_stCollideParameterPoint": {
+      "address": "0x00388F58"
+    },
+    "qword_383B90": {
+      "address": "0x00388F58"
+    },
+    "g_pstGLDDevices": {
+      "address": "0x0025D438"
+    },
+    "dword_2582B8": {
+      "address": "0x0025D438"
+    },
+    "g_xFixIndexSave": {
+      "address": "0x00398E22"
+    },
+    "D_003935C2": {
+      "address": "0x00398E22"
+    },
+    "g_ucContext": {
+      "address": "0x00398E2C"
+    },
+    "D_003935CC": {
+      "address": "0x00398E2C"
+    },
+    "lZWaterValidity": {
+      "address": "0x00398C50"
+    },
+    "D_003934B8": {
+      "address": "0x00398C50"
+    },
+    "D_0039347C": {
+      "address": "0x00398C14"
+    },
+    "GAM_gs_tdeLoadingMode": {
+      "address": "0x00398AB8"
+    },
+    "g_ucTableOfActiveLightsForChar": {
+      "address": "0x00273438"
+    },
+    "GLI_gs_lBackGroundColor": {
+      "address": "0x00398AF0"
+    },
+    "a3_lSinRLIAmp": {
+      "address": "0x00274690"
+    },
+    "a3_lSinRLIBase": {
+      "address": "0x00274680"
+    },
+    "gp_SuperObjPersoGenerated": {
+      "address": "0x00258AF8"
+    },
+    "unk_253978": {
+      "address": "0x00258AF8"
+    },
+    "g_bFreeTextAfficheBlocs": {
+      "address": "0x00258DC8"
+    },
+    "unk_253C48": {
+      "address": "0x00258DC8"
+    },
+    "g_cSinusEffectFlag": {
+      "address": "0x00398B7A"
+    },
+    "D_003933E2": {
+      "address": "0x00398B7A"
+    },
+    "g_stInfoTextAffiche": {
+      "address": "0x00258B70"
+    },
+    "unk_2539F0": {
+      "address": "0x00258B70"
+    },
+    "gp_stDynamicWorld": {
+      "address": "0x003989CC"
+    },
+    "D_00393224": {
+      "address": "0x003989CC"
+    },
+    "g_hCollisionGeoObj": {
+      "address": "0x003989E0"
+    },
+    "D_00393238": {
+      "address": "0x003989E0"
+    },
+    "g_hStaticCollisionGeoObj": {
+      "address": "0x003989E4"
+    },
+    "D_0039323C": {
+      "address": "0x003989E4"
+    },
+    "GEO_g_xZFarTransparencyZone": {
+      "address": "0x00398AE4"
+    },
+    "D_0039334C": {
+      "address": "0x00398AE4"
+    },
+    "GEO_g_xOoZFarTransparencyZone": {
+      "address": "0x00398AE8"
+    },
+    "D_00393350": {
+      "address": "0x00398AE8"
+    },
+    "g_p_stCurrentMatrix": {
+      "address": "0x00398B28"
+    },
+    "D_00393390": {
+      "address": "0x00398B28"
+    },
+    "g_lNbMatrixInStack": {
+      "address": "0x00398B2C"
+    },
+    "D_00393394": {
+      "address": "0x00398B2C"
+    },
+    "dword_354480": {
+      "address": "0x00359780"
+    },
+    "g_aDEF_stMatrixStack": {
+      "address": "0x002712E8"
+    },
+    "unk_26C168": {
+      "address": "0x002712E8"
+    },
+    "GEO_g_xZFar": {
+      "address": "0x00398AE0"
+    },
+    "D_00393348": {
+      "address": "0x00398AE0"
+    },
+    "bWaterPlaneState": {
+      "address": "0x00398B8C"
+    },
+    "D_003933F4": {
+      "address": "0x00398B8C"
+    },
+    "GLI_fSinEffectBase": {
+      "address": "0x00398B88"
+    },
+    "D_003933F0": {
+      "address": "0x00398B88"
+    },
+    "gs_xFactor": {
+      "address": "0x00398BA0"
+    },
+    "D_00393408": {
+      "address": "0x00398BA0"
+    },
+    "g_cSinusEffectState": {
+      "address": "0x00398B79"
+    },
+    "cJustBetterPos": {
+      "address": "0x00399668"
+    },
+    "D_00393DF8": {
+      "address": "0x00399668"
+    },
+    "gp_stActualWorld": {
+      "address": "0x003989C8"
+    },
+    "D_00393220": {
+      "address": "0x003989C8"
+    },
+    "SECT_hFatherSector": {
+      "address": "0x003989D0"
+    },
+    "g_lSoundObjectTypeAnim": {
+      "address": "0x00398A20"
+    },
+    "g_lSoundObjectTypeVoice": {
+      "address": "0x00398A28"
+    },
+    "D_00393290": {
+      "address": "0x00398A28"
+    },
+    "g_lSoundObjectTypeMenu": {
+      "address": "0x00398A30"
+    },
+    "g_lSoundVolumeLineVoices": {
+      "address": "0x00398A38"
+    },
+    "g_lSoundVolumeLineSound": {
+      "address": "0x00398A3C"
+    },
+    "D_003932A4": {
+      "address": "0x00398A3C"
+    },
+    "g_lSoundVolumeLineMusic": {
+      "address": "0x00398A40"
+    },
+    "g_stBeginMapSoundEvent": {
+      "address": "0x003989EC"
+    },
+    "D_00393244": {
+      "address": "0x003989EC"
+    },
+    "g_h_ActualEntryInput": {
+      "address": "0x00398C0C"
+    },
+    "gs_fCoefOfMultiplicationForScrolledTextures": {
+      "address": "0x00398B34"
+    },
+    "D_0039339C": {
+      "address": "0x00398B34"
+    },
+    "gs_lActualRefreshNumberForScolledTextures": {
+      "address": "0x00398B3C"
+    },
+    "D_003933A4": {
+      "address": "0x00398B3C"
+    },
+    "g_bHasTextureAnimationFinished": {
+      "address": "0x00398B40"
+    },
+    "D_003933A8": {
+      "address": "0x00398B40"
+    },
+    "g_bTakeCareOfAnimationCoordination": {
+      "address": "0x00398B41"
+    },
+    "D_003933A9": {
+      "address": "0x00398B41"
+    },
+    "g_bOneShotAnim": {
+      "address": "0x00398B42"
+    },
+    "D_003933AA": {
+      "address": "0x00398B42"
+    },
+    "g_AlphabetCharacterPointer": {
+      "address": "0x00398B44"
+    },
+    "D_003933AC": {
+      "address": "0x00398B44"
+    },
+    "g_BaseTimeForParticleAnimation": {
+      "address": "0x00398B48"
+    },
+    "D_003933B0": {
+      "address": "0x00398B48"
+    },
+    "g_AGO_AnimTimeScale": {
+      "address": "0x003995A4"
+    },
+    "D_00393D34": {
+      "address": "0x003995A4"
+    },
+    "fWaterPlaneDistance": {
+      "address": "0x00398B90"
+    },
+    "D_003933F8": {
+      "address": "0x00398B90"
+    },
+    "g_lVIDEO_WantedDepth": {
+      "address": "0x00398BDC"
+    },
+    "g_bWorkingTheme": {
+      "address": "0x003990DC"
+    },
+    "D_0039382C": {
+      "address": "0x003990DC"
+    },
+    "g_iNbActiveMicros": {
+      "address": "0x003990FC"
+    },
+    "gi_NbObjectType": {
+      "address": "0x00399104"
+    },
+    "HandleCallback": {
+      "address": "0x00399108"
+    },
+    "D_00393848": {
+      "address": "0x00399108"
+    },
+    "g_bInitDoneSound": {
+      "address": "0x0039910C"
+    },
+    "D_0039384C": {
+      "address": "0x0039910C"
+    },
+    "g_bDopplerActive": {
+      "address": "0x00399110"
+    },
+    "g_bUseNearestMicro": {
+      "address": "0x00399119"
+    },
+    "D_00393859": {
+      "address": "0x00399119"
+    },
+    "g_ulNbFadeOutTicks": {
+      "address": "0x00399128"
+    },
+    "D_00393868": {
+      "address": "0x00399128"
+    },
+    "SND_gs_pEventGroupData": {
+      "address": "0x00399134"
+    },
+    "SND_gs_ulEventGroupCount": {
+      "address": "0x00399138"
+    },
+    "gi_SemaSection": {
+      "address": "0x0039916C"
+    },
+    "SND_RES_FANTOME": {
+      "address": "0x003990A0"
+    },
+    "D_003938B0": {
+      "address": "0x003990A0"
+    },
+    "g_lCurrentGlobalPauseInstance": {
+      "address": "0x003990A4"
+    },
+    "D_003938B4": {
+      "address": "0x003990A4"
+    },
+    "g_lSoundSpeed": {
+      "address": "0x003990C8"
+    },
+    "D_003938D8": {
+      "address": "0x003990C8"
+    },
+    "g_rDistSatur": {
+      "address": "0x003990CC"
+    },
+    "D_003938DC": {
+      "address": "0x003990CC"
+    },
+    "g_rDistFade": {
+      "address": "0x003990D0"
+    },
+    "D_003938E0": {
+      "address": "0x003990D0"
+    },
+    "g_rDistBackGround": {
+      "address": "0x003990D4"
+    },
+    "D_003938E4": {
+      "address": "0x003990D4"
+    },
+    "ucVolumeBackGround": {
+      "address": "0x003990D8"
+    },
+    "D_003938E8": {
+      "address": "0x003990D8"
+    },
+    "g_lPushedBufferId": {
+      "address": "0x003990EC"
+    },
+    "D_003938FC": {
+      "address": "0x003990EC"
+    },
+    "C_SAMPLEPARAM_NEUTRE": {
+      "address": "0x00399170"
+    },
+    "D_00393918": {
+      "address": "0x00399170"
+    },
+    "g_bInitOK": {
+      "address": "0x00399180"
+    },
+    "gst_Env": {
+      "address": "0x003769A8"
+    },
+    "a_fnFunc": {
+      "address": "0x00375740"
+    },
+    "off_370560": {
+      "address": "0x00375740"
+    },
+    "g_lCallCounter": {
+      "address": "0x00398C3C"
+    },
+    "D_003934A4": {
+      "address": "0x00398C3C"
+    },
+    "g_a_stObstacle": {
+      "address": "0x00398C48"
+    },
+    "D_003934B0": {
+      "address": "0x00398C48"
+    },
+    "RW3_g_pWorld": {
+      "address": "0x00398F3C"
+    },
+    "IPT_g_fNormCorrectionTable": {
+      "address": "0x00335C00"
+    },
+    "flt_330A80": {
+      "address": "0x00335C00"
+    },
+    "nb_volume_lines": {
+      "address": "0x00399100"
+    },
+    "p_stCamAntiBug": {
+      "address": "0x00399794"
+    },
+    "D_00393F14": {
+      "address": "0x00399794"
+    },
+    "g_DoSmallPlouf": {
+      "address": "0x00399568"
+    },
+    "D_00393CF8": {
+      "address": "0x00399568"
+    },
+    "TEXT_gai_IntParameters": {
+      "address": "0x00389420"
+    },
+    "TEXT_gaf_FloatParameters": {
+      "address": "0x00389448"
+    },
+    "iNumWhile": {
+      "address": "0x0039963C"
+    },
+    "a_stWhileInfo": {
+      "address": "0x003893A8"
+    },
+    "g_stCollideParameterVector": {
+      "address": "0x00388F68"
+    },
+    "qword_383BA0": {
+      "address": "0x00388F68"
+    },
+    "g_stCollideResultPoint": {
+      "address": "0x00388F78"
+    },
+    "qword_383BB0": {
+      "address": "0x00388F78"
+    },
+    "g_stCollideResultVector": {
+      "address": "0x00388F88"
+    },
+    "qword_383BC0": {
+      "address": "0x00388F88"
+    },
+    "g_hSuperObjectHit": {
+      "address": "0x00399624"
+    },
+    "D_00393DB4": {
+      "address": "0x00399624"
+    },
+    "g_ulCollideTimeCounter": {
+      "address": "0x003995D4"
+    },
+    "g_ulMode": {
+      "address": "0x003995D0"
+    },
+    "stSinEffectAmp": {
+      "address": "0x00274620"
+    },
+    "stSinEffectVector": {
+      "address": "0x00274630"
+    },
+    "qword_26F4B0": {
+      "address": "0x00274630"
+    },
+    "stSinEffectAmpSaved": {
+      "address": "0x00274660"
+    },
+    "qword_26F4E0": {
+      "address": "0x00274660"
+    },
+    "stSinEffectVectorSaved": {
+      "address": "0x00274670"
+    },
+    "qword_26F4F0": {
+      "address": "0x00274670"
+    },
+    "xSinusEffectDepthStart": {
+      "address": "0x00398B94"
+    },
+    "D_003933FC": {
+      "address": "0x00398B94"
+    },
+    "xSinusEffectDepthStartSaved": {
+      "address": "0x00398B98"
+    },
+    "D_00393400": {
+      "address": "0x00398B98"
+    },
+    "g_cSinusEffectStateSaved": {
+      "address": "0x00398B9C"
+    },
+    "D_00393404": {
+      "address": "0x00398B9C"
+    },
+    "g_cSinusEffectFlagSaved": {
+      "address": "0x00398B9D"
+    },
+    "D_00393405": {
+      "address": "0x00398B9D"
+    },
+    "skyRasterExt": {
+      "address": "0x00399508"
+    },
+    "D_00393C98": {
+      "address": "0x00399508"
+    },
+    "g_stDefaultValuesForCharacter": {
+      "address": "0x00258AE8"
+    },
+    "dword_253968": {
+      "address": "0x00258AE8"
+    },
+    "gs_stCameraPosInGlobal": {
+      "address": "0x0039A810"
+    },
+    "qword_394F18": {
+      "address": "0x0039A810"
+    },
+    "gs_stGlobalNormPlaneNear": {
+      "address": "0x0039A800"
+    },
+    "flt_394F08": {
+      "address": "0x0039A800"
+    },
+    "stWaterPlaneNormale": {
+      "address": "0x002745E0"
+    },
+    "qword_26F460": {
+      "address": "0x002745E0"
+    },
+    "g_ucIsInMacro": {
+      "address": "0x003995AA"
+    },
+    "D_00393D3A": {
+      "address": "0x003995AA"
+    },
+    "g_NbCollidedEdges": {
+      "address": "0x0039967C"
+    },
+    "D_00393E0C": {
+      "address": "0x0039967C"
+    },
+    "COL_g_stCollisionCaseReal": {
+      "address": "0x00399678"
+    },
+    "D_00393E08": {
+      "address": "0x00399678"
+    },
+    "gast_VectorArrayCpt": {
+      "address": "0x00386B18"
+    },
+    "unk_381758": {
+      "address": "0x00386B18"
+    },
+    "PLA_g_ulNbAllocInSupObjHeap": {
+      "address": "0x00399788"
+    },
+    "D_00393F08": {
+      "address": "0x00399788"
+    },
+    "inv_MEM_fn_lFreeIntView_inv": {
+      "address": "0x00150168"
+    }
+  }
+}

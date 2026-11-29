@@ -69,10 +69,16 @@ void inv_VID_fn_vFreeMpegVideo(void)
 void inv_VID_fn_vDrawVideoFrame(void)
 {
     RwRGBA clear;
+#ifdef VERSION_JPN
+    RwRaster* raster;
+#endif
     RwSky2DVertexFields vertices[4];
     RwSky2DVertexFields vertex;
     f32 nearZ;
     f32 recipZ;
+#ifdef VERSION_JPN
+    f32 w;
+#endif
 
     clear.green = 0;
     clear.red = 0;
@@ -122,6 +128,23 @@ void inv_VID_fn_vDrawVideoFrame(void)
         vertex.u = 0.0f;
         vertices[3] = vertex;
 
+#ifdef VERSION_JPN
+        // Two empty asm blocks (no code). sorry, this one wouldn't match without that lol, I tried //
+        __asm__("" : "=f"(w) : "0"(512.0f));
+        __asm__("" : "=f"(w) : "0"(w), "m"(vertices[3].scrVertex.x), "m"(vertices[3].scrVertex.y));
+        // a fixed 512x256 band at the bottom of a 448-line screen //
+        vertices[0].scrVertex.x = 0.0f;
+        vertices[0].scrVertex.y = 192.0f;
+        vertices[1].scrVertex.x = w;
+        raster = inv_MPEG_videoRaster;
+        vertices[1].scrVertex.y = 192.0f;
+        vertices[2].scrVertex.x = w;
+        vertices[2].scrVertex.y = 448.0f;
+        vertices[3].scrVertex.x = 0.0f;
+        vertices[3].scrVertex.y = 448.0f;
+
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, raster);
+#else
         vertices[0].scrVertex.x = 0.0f;
         vertices[0].scrVertex.y = 0.0f;
         vertices[1].scrVertex.x = g_lVIDEO_WantedWidth;
@@ -132,6 +155,7 @@ void inv_VID_fn_vDrawVideoFrame(void)
         vertices[3].scrVertex.y = g_lVIDEO_WantedHeight;
 
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, inv_MPEG_videoRaster);
+#endif
         RwIm2DRenderIndexedPrimitive(3, vertices, 4, inv_VID_a_wQuadIndices, 6);
         RwCameraEndUpdate(inv_GLI_currentCamera);
     }

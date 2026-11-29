@@ -679,7 +679,7 @@ void inv_GLI_RW_vDisableRasterCompression(GliDisplayStateView* options)
     options->unk14 = 0x100;
     options->unk18 = mask;
     printf("INFO : don't use compression\n");
-    value = 60.0f;
+    value = REVO_FRAME_RATE;
     options->unk24 = 3;
     options->frameRate = value;
     options->unk20 = 0;

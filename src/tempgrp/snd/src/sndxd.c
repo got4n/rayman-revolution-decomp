@@ -74,6 +74,8 @@ void ResumeBufferStack(SoundBufferStackView* stack);
 
 extern s32 g_lPushedBufferId;
 
+#ifndef VERSION_PAL
+/* Not in the PAL build. */
 void func_00163100(void)
 {
     SndSxdSample* node;
@@ -86,6 +88,7 @@ void func_00163100(void)
     samples_sxd.last = NULL;
     samples_sxd.count = 0;
 }
+#endif
 
 void SND_fn_vParam3Dto2D(_SoundParam* sound, SndParam2D* out)
 {
@@ -626,6 +629,22 @@ s32 SND_fn_iInitSxd(void* context)
         SND_fn_iInitSxdADPCM(context);
         SND_fn_iInitTransitionSxdWave(context);
     }
+#ifdef VERSION_PAL
+    {
+        /* PAL fills an ADPCM driver table on the stack and never uses it. */
+        void* adpcm[9];
+
+        adpcm[0] = SND_fn_lPlaySxdADPCM;
+        adpcm[1] = SND_fn_vStopSxdADPCM;
+        adpcm[2] = SND_fn_bSetParamSxdADPCM;
+        adpcm[3] = SND_fn_vPauseSxdADPCM;
+        adpcm[4] = SND_fn_vResumeSxdADPCM;
+        adpcm[5] = SND_fn_rGetPosSxdADPCM;
+        adpcm[6] = SND_fn_rGetLengthSxdADPCM;
+        adpcm[7] = SND_fn_vRemoveCallbackSxdADPCM;
+        adpcm[8] = SND_fn_bTestIsPlayingSxdADPCM;
+    }
+#endif
 
     return result;
 }
@@ -1074,9 +1093,11 @@ void SND_fn_vStopTransitionSxd(s32* buffer)
 
 void SND_fn_vPauseTransitionSxd(s32* buffer)
 {
+#ifndef VERSION_PAL
     if ((s32) buffer == -1) {
         return;
     }
+#endif
     switch (buffer[0]) {
     case 1:
         SND_fn_vPauseTransitionSxdWave((struct Transition*) buffer[1]);
@@ -1420,6 +1441,25 @@ s32 SND_fn_bSetResourceStaticVolumeSxd(s32* resource, s32 volume)
     s32 lValue;
     s32 lType;
 
+#ifdef VERSION_PAL
+    volume = volume & 0xFF;
+    lType = resource[6];
+    switch (lType) {
+    case 1:
+        lValue = SND_fn_bSetResourceStaticVolumeSxdWave((s32) resource, volume);
+        break;
+    case 4:
+        lValue = SND_fn_bSetResourceStaticVolumeSxdADPCM((s32) resource, volume);
+        printf("le volume static vaut %d\n", volume);
+        break;
+    default:
+        SND_fn_vDisplayError(0x1B, "");
+        lValue = 0;
+        break;
+    }
+    return lValue;
+#else
+
     lValue = 1;
     lType = resource[6];
     volume = volume & 0xFF;
@@ -1438,4 +1478,5 @@ L_adpcm:
     lValue = SND_fn_bSetResourceStaticVolumeSxdADPCM((s32) resource, volume);
 L_ret:
     return lValue;
+#endif
 }
